@@ -1,0 +1,24 @@
+<main class="page">
+	<header class="page-header">
+		<p class="eyebrow">AurorasUI</p>
+		<h1>Component kitchen</h1>
+		<p>Small, working examples of the library's public components.</p>
+	</header>
+
+	<section class="demo-panel" aria-labelledby="button-heading">
+		<div class="demo-copy">
+			<h2 id="button-heading">Button</h2>
+			<p>Projected content, native button behavior, and a disabled state.</p>
+		</div>
+
+		<form (submit)="onSubmit($event)">
+			<div class="button-row">
+				<au-button (click)="onActionClick()">Default button</au-button>
+				<au-button type="submit">Submit button</au-button>
+				<au-button disabled>Disabled button</au-button>
+			</div>
+		</form>
+
+		<p class="status" role="status">{{ status }}</p>
+	</section>
+</main>

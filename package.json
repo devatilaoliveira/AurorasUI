@@ -3,11 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "lint": "ng lint"
+    "start": "ng serve auroras-kitchen",
+    "build": "ng build auroras-kitchen",
+    "build:library": "ng build auroras-ui --configuration production",
+    "watch": "ng build auroras-kitchen --watch --configuration development",
+    "watch:library": "ng build auroras-ui --watch",
+    "lint": "ng lint auroras-kitchen && ng lint auroras-ui"
   },
   "private": true,
   "packageManager": "npm@11.6.2",
@@ -24,12 +25,12 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
-    "jsdom": "^31.0.0",
     "typescript": "~6.0.2",
-    "typescript-eslint": "8.72.2",
-    "vitest": "^5.0.0"
+    "typescript-eslint": "8.72.2"
   }
 }

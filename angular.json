@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "AurorasUI": {
+    "auroras-kitchen": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -17,6 +17,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/auroras-kitchen",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "styles": ["src/styles.css"]
@@ -49,21 +50,55 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "AurorasUI:build:production"
+              "buildTarget": "auroras-kitchen:build:production"
             },
             "development": {
-              "buildTarget": "AurorasUI:build:development"
+              "buildTarget": "auroras-kitchen:build:development"
             }
           },
           "defaultConfiguration": "development"
         },
-        "test": {
-          "builder": "@angular/build:unit-test"
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html",
+              "src/**/*.css"
+            ]
+          }
+        }
+      }
+    },
+    "auroras-ui": {
+      "projectType": "library",
+      "root": "projects/auroras-ui",
+      "sourceRoot": "projects/auroras-ui",
+      "prefix": "au",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/auroras-ui/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": [
+              "projects/auroras-ui/**/*.ts",
+              "projects/auroras-ui/**/*.html",
+              "projects/auroras-ui/**/*.css"
+            ],
+            "eslintConfig": "projects/auroras-ui/eslint.config.js"
           }
         }
       }

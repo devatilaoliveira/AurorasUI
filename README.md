@@ -1,25 +1,38 @@
 # AurorasUI
 
-AurorasUI is an Angular UI library in development. The Angular application in this workspace will serve as a local component kitchen for building and showcasing the components.
+AurorasUI is an Angular component library in development. The `auroras-kitchen` application is its local component kitchen.
 
 ## Development
 
-Run the showcase app:
+Build the library once before starting the kitchen app:
 
 ```bash
+npm run build:library
 npm start
 ```
 
-Build the app:
+Build the application and library:
 
 ```bash
+npm run build:library
 npm run build
 ```
 
-Run unit tests:
+For concurrent library development, run `npm run watch:library` in a second terminal while `npm start` is running.
+
+Lint both projects:
 
 ```bash
-npm test
+npm run lint
 ```
 
-Library packaging and publishing are not configured yet.
+## Publish a library release
+
+Before each release, increase the version in `projects/auroras-ui/package.json`. Then build and publish the library output directory:
+
+```bash
+npm run build:library
+npm publish ./dist/auroras-ui
+```
+
+The npm CLI creates the upload archive internally. See [the library README](projects/auroras-ui/README.md) for the consumer installation and usage example.
