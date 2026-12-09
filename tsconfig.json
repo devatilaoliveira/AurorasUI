@@ -32,7 +32,13 @@
       "path": "./tsconfig.app.json"
     },
     {
+      "path": "./tsconfig.spec.json"
+    },
+    {
       "path": "./projects/auroras-ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/auroras-ui/tsconfig.spec.json"
     }
   ]
 }

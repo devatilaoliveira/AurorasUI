@@ -26,6 +26,23 @@ Lint both projects:
 npm run lint
 ```
 
+## Testing
+
+Run the library and kitchen unit-test targets with Vitest and Angular TestBed:
+
+```bash
+npm run test:unit
+npm run test:unit:kitchen
+```
+
+Install Playwright's Chromium browser once on each machine, then run E2E tests against the kitchen app:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+npm run test:e2e:ui
+```
+
 ## Publish a library release
 
 Before each release, increase the version in `projects/auroras-ui/package.json`. Then build and publish the library output directory:

@@ -8,6 +8,10 @@
     "build:library": "ng build auroras-ui --configuration production",
     "watch": "ng build auroras-kitchen --watch --configuration development",
     "watch:library": "ng build auroras-ui --watch",
+    "test:unit": "ng test auroras-ui",
+    "test:unit:kitchen": "ng test auroras-kitchen",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "lint": "ng lint auroras-kitchen && ng lint auroras-ui"
   },
   "private": true,
@@ -27,10 +31,13 @@
     "@angular/compiler-cli": "^22.3.0",
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@stylistic/eslint-plugin": "^6.1.0",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
+    "jsdom": "^31.0.1",
     "typescript": "~6.0.2",
-    "typescript-eslint": "8.72.2"
+    "typescript-eslint": "8.72.2",
+    "vitest": "^5.1.2"
   }
 }

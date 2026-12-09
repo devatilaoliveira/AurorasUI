@@ -67,6 +67,13 @@
               "src/**/*.css"
             ]
           }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "tsConfig": "tsconfig.spec.json"
+          }
         }
       }
     },
@@ -99,6 +106,13 @@
               "projects/auroras-ui/**/*.css"
             ],
             "eslintConfig": "projects/auroras-ui/eslint.config.js"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "tsConfig": "projects/auroras-ui/tsconfig.spec.json"
           }
         }
       }
