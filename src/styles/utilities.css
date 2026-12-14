@@ -1,0 +1,22 @@
+@layer utilities {
+	:root {
+		--layout-content-width: 64rem;
+		--layout-page-gutter: var(--space-4);
+	}
+
+	.u-content-container {
+		inline-size: 100%;
+		margin-inline: auto;
+		max-inline-size: calc(var(--layout-content-width) + var(--layout-page-gutter) + var(--layout-page-gutter));
+		padding-inline: var(--layout-page-gutter);
+	}
+
+	.u-visually-hidden {
+		block-size: 1px;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
+	}
+}

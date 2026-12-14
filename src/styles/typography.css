@@ -1,0 +1,22 @@
+@import "@fontsource-variable/inter";
+
+
+@layer base {
+	:root {
+		/* Inter is bundled locally; system UI fonts remain available as fallbacks. */
+		--font-family-sans: "Inter Variable", Inter, system-ui, sans-serif;
+
+		--font-size-eyebrow: 0.8rem;
+		--font-size-body: 1rem;
+		--font-size-section: 1.25rem;
+		--font-size-display: clamp(2rem, 5vw, 3rem);
+
+		--font-weight-regular: 400;
+		--font-weight-bold: 700;
+
+		--line-height-body: 1.5;
+		--line-height-heading: 1.2;
+		--letter-spacing-eyebrow: 0.08em;
+		--letter-spacing-display: -0.04em;
+	}
+}

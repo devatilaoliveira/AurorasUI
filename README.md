@@ -2,6 +2,16 @@
 
 AurorasUI is an Angular component library in development. The `auroras-kitchen` application is its local component kitchen.
 
+## Accessibility target
+
+AurorasUI uses [WCAG 2.2 Level A](https://www.w3.org/TR/WCAG22/#conformance-reqs) as its project-selected baseline. Verify conformance in the consuming application's full pages and workflows.
+
+## UI foundations
+
+The [starter tokens](projects/auroras-ui/src/styles/tokens.css) supply the Kitchen's design tokens and light palette. [Layout utilities](src/styles/utilities.css) define its shared content width and default gutter.
+
+The Kitchen defines its viewport breakpoints in [`_breakpoints.scss`](src/styles/_breakpoints.scss). It adopts RedSun's `xxs` through `xxl` scale in `rem`, so the thresholds follow the browser's default text size. [`responsiveness.scss`](src/styles/responsiveness.scss) adjusts the page gutters and expands the content width at `lg`, `xl`, and `xxl`. The button examples and form sit side by side when their available width allows it and stack on narrower layouts.
+
 ## Development
 
 Build the library once before starting the kitchen app:

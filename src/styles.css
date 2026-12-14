@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+@layer reset, base, au.components, kitchen, utilities;
+
+@import "./styles/reset.css";
+@import "auroras-ui/styles/tokens.css";
+@import "./styles/typography.css";
+@import "./styles/layers.css";
+@import "./styles/global.css";
+@import "./styles/utilities.css";
+@import "./styles/animation.css";

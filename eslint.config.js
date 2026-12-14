@@ -54,10 +54,10 @@ module.exports = defineConfig([
 			"css/no-invalid-at-rule-placement": "error",
 			"css/no-invalid-at-rules": "error",
 			"css/no-invalid-named-grid-areas": "error",
-			"css/no-invalid-properties": "error",
+			"css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
 			"css/no-unmatchable-selectors": "error",
 			"css/use-baseline": "error",
-			"css/use-layers": "error",
+			"css/use-layers": ["error", { requireImportLayers: false }],
 		},
 	},
 	{

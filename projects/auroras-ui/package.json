@@ -5,8 +5,11 @@
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./styles/tokens.css": "./styles/tokens.css"
   }
 }

@@ -1,0 +1,62 @@
+/* Native control behavior is retained; this baseline normalizes sizing and inherited typography. */
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		line-height: 1.5;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	p,
+	figure,
+	blockquote,
+	dl,
+	dd {
+		margin: 0;
+	}
+
+	img,
+	picture,
+	svg,
+	video,
+	canvas {
+		display: block;
+		max-inline-size: 100%;
+	}
+
+	button,
+	input,
+	optgroup,
+	select,
+	textarea {
+		font: inherit;
+	}
+
+	button,
+	select {
+		text-transform: none;
+	}
+
+	textarea {
+		/* eslint-disable-next-line css/use-baseline -- Restrict resizing to the block axis. */
+		resize: vertical;
+	}
+
+	[hidden] {
+		/* eslint-disable-next-line css/no-important -- Preserve the semantics of the HTML hidden attribute. */
+		display: none !important;
+	}
+
+}

@@ -1,0 +1,35 @@
+@use "./breakpoints" as bp;
+
+@layer utilities {
+	// Increase the margins as the viewport has room for more columns and surrounding space.
+	@include bp.from(bp.$sm) {
+		:root {
+			--layout-page-gutter: var(--space-6);
+		}
+	}
+
+	@include bp.from(bp.$md) {
+		:root {
+			--layout-page-gutter: var(--space-8);
+		}
+	}
+
+	// Give side-by-side previews room while limiting how far they spread on ultrawide displays.
+	@include bp.from(bp.$lg) {
+		:root {
+			--layout-content-width: 80rem;
+		}
+	}
+
+	@include bp.from(bp.$xl) {
+		:root {
+			--layout-content-width: 104rem;
+		}
+	}
+
+	@include bp.from(bp.$xxl) {
+		:root {
+			--layout-content-width: 120rem;
+		}
+	}
+}

@@ -6,6 +6,9 @@
     "paths": {
       "auroras-ui": [
         "./dist/auroras-ui"
+      ],
+      "auroras-ui/*": [
+        "./dist/auroras-ui/*"
       ]
     },
     "noImplicitOverride": true,

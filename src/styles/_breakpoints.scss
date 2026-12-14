@@ -1,0 +1,14 @@
+// RedSun's viewport scale in rem, using 16 CSS pixels per rem as the reference.
+$xxs: 22.5rem;
+$xs: 26.75rem;
+$sm: 45rem;
+$md: 64rem;
+$lg: 80rem;
+$xl: 120rem;
+$xxl: 160rem;
+
+@mixin from($width) {
+	@media (min-width: $width) {
+		@content;
+	}
+}

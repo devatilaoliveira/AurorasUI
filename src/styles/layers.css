@@ -1,0 +1,11 @@
+@layer base {
+	:root {
+		/* Visual stacking order; these tokens do not define CSS cascade layers. */
+		--layer-base: 0;
+		--layer-sticky: 100;
+		--layer-dropdown: 200;
+		--layer-backdrop: 300;
+		--layer-dialog: 400;
+		--layer-notification: 500;
+	}
+}

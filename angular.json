@@ -20,7 +20,7 @@
             "outputPath": "dist/auroras-kitchen",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "styles": ["src/styles.css"]
+            "styles": ["src/styles.css", "src/styles/responsiveness.scss"]
           },
           "configurations": {
             "production": {
@@ -86,7 +86,14 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/auroras-ui/tsconfig.lib.json"
+            "tsConfig": "projects/auroras-ui/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "tokens.css",
+                "input": "projects/auroras-ui/src/styles",
+                "output": "styles"
+              }
+            ]
           },
           "configurations": {
             "production": {},

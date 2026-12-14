@@ -1,0 +1,28 @@
+@layer base {
+	html {
+		background-color: var(--color-canvas);
+		min-block-size: 100%;
+	}
+
+	body {
+		background-color: var(--color-canvas);
+		color: var(--color-foreground);
+		font-family: var(--font-family-sans);
+		font-size: var(--font-size-body);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--line-height-body);
+		min-block-size: 100vh;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		line-height: var(--line-height-heading);
+	}
+
+	:focus-visible {
+		outline: var(--border-width-l) solid var(--color-focus);
+		outline-offset: var(--space-1);
+	}
+}
