@@ -2,4 +2,6 @@
  * Public API Surface of auroras-ui
  */
 
-export * from "./lib/aurora-button/aurora-button";
+export { ButtonComponent, ButtonComponent as AuroraButtonComponent } from "./lib/button/button";
+export type { ButtonVariant } from "./lib/button/button.types";
+export { Size, Tone } from "./lib/ui-contract";

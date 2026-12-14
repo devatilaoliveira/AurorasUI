@@ -1,0 +1,81 @@
+<ng-template #controlContent>
+	@if (leadingIconTemplate) {
+		<span class="au-button-control__icon" aria-hidden="true">
+			<ng-container [ngTemplateOutlet]="leadingIconTemplate" />
+		</span>
+	}
+
+	<span class="au-button-control__label">
+		@if (labelTemplate) {
+			<ng-container [ngTemplateOutlet]="labelTemplate" />
+		} @else {
+			<ng-content />
+		}
+	</span>
+
+	@if (trailingIconTemplate) {
+		<span class="au-button-control__icon" aria-hidden="true">
+			<ng-container [ngTemplateOutlet]="trailingIconTemplate" />
+		</span>
+	}
+</ng-template>
+
+@if (this.as === "button") {
+	<button
+		[class]="appearanceClasses"
+		[type]="type"
+		[attr.aria-disabled]="unavailable ? 'true' : null"
+		[attr.aria-label]="ariaLabel"
+		[attr.aria-describedby]="ariaDescribedby"
+		[attr.aria-pressed]="ariaPressed"
+		(click)="onControlClick($event)"
+	>
+		<ng-container [ngTemplateOutlet]="controlContent" />
+	</button>
+} @else if (route !== null) {
+	<a
+		[class]="appearanceClasses"
+		[attr.tabindex]="unavailableTabIndex"
+		[routerLink]="unavailable ? null : route"
+		[queryParams]="queryParams"
+		[fragment]="fragment"
+		[queryParamsHandling]="queryParamsHandling"
+		[preserveFragment]="preserveFragment"
+		[skipLocationChange]="skipLocationChange"
+		[replaceUrl]="replaceUrl"
+		[target]="target"
+		[attr.rel]="rel"
+		[attr.download]="downloadAttribute"
+		[attr.hreflang]="hrefLang"
+		[attr.referrerpolicy]="referrerPolicy"
+		[attr.role]="unavailable ? 'link' : null"
+		[attr.aria-disabled]="unavailable ? 'true' : null"
+		[attr.aria-label]="ariaLabel"
+		[attr.aria-describedby]="ariaDescribedby"
+		[attr.aria-current]="ariaCurrent"
+		(click)="onControlClick($event)"
+		(auxclick)="onControlClick($event)"
+	>
+		<ng-container [ngTemplateOutlet]="controlContent" />
+	</a>
+} @else {
+	<a
+		[class]="appearanceClasses"
+		[attr.tabindex]="unavailableTabIndex"
+		[attr.href]="unavailable ? null : href"
+		[attr.target]="target ?? null"
+		[attr.rel]="rel"
+		[attr.download]="downloadAttribute"
+		[attr.hreflang]="hrefLang"
+		[attr.referrerpolicy]="referrerPolicy"
+		[attr.role]="unavailable ? 'link' : null"
+		[attr.aria-disabled]="unavailable ? 'true' : null"
+		[attr.aria-label]="ariaLabel"
+		[attr.aria-describedby]="ariaDescribedby"
+		[attr.aria-current]="ariaCurrent"
+		(click)="onControlClick($event)"
+		(auxclick)="onControlClick($event)"
+	>
+		<ng-container [ngTemplateOutlet]="controlContent" />
+	</a>
+}

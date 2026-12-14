@@ -1,0 +1,146 @@
+@layer au.components {
+	:host {
+		box-sizing: border-box;
+		display: inline-flex;
+		inline-size: 100%;
+		min-inline-size: 0;
+		vertical-align: middle;
+	}
+
+	.au-button-control {
+		--_au-control-tone: var(--color-primary);
+		--_au-control-on-tone: var(--color-on-primary);
+		--_au-control-hover: var(--color-primary-hover);
+		--_au-control-active: var(--color-primary-active);
+		--_au-control-subtle: var(--color-primary-subtle);
+		--_au-control-subtle-active: var(--color-primary-subtle-active);
+
+		align-items: center;
+		appearance: none;
+		background-color: transparent;
+		border: var(--border-width-s) solid transparent;
+		box-sizing: border-box;
+		color: var(--_au-control-tone);
+		cursor: pointer;
+		display: inline-flex;
+		font-family: inherit;
+		font-weight: var(--font-weight-semibold);
+		justify-content: center;
+		line-height: var(--line-height-control);
+		min-inline-size: 0;
+		text-align: center;
+		text-decoration: none;
+		transition:
+			background-color var(--motion-duration-fast) var(--motion-easing-standard),
+			border-color var(--motion-duration-fast) var(--motion-easing-standard),
+			color var(--motion-duration-fast) var(--motion-easing-standard);
+		white-space: normal;
+		inline-size: 100%;
+	}
+
+	.au-button-control--tone-accent {
+		--_au-control-tone: var(--color-accent);
+		--_au-control-on-tone: var(--color-on-accent);
+		--_au-control-hover: var(--color-accent-hover);
+		--_au-control-active: var(--color-accent-active);
+		--_au-control-subtle: var(--color-accent-subtle);
+		--_au-control-subtle-active: var(--color-accent-subtle-active);
+	}
+
+	.au-button-control--variant-solid {
+		background-color: var(--_au-control-tone);
+		border-color: var(--_au-control-tone);
+		color: var(--_au-control-on-tone);
+	}
+
+	.au-button-control--variant-solid:not([aria-disabled="true"]):hover {
+		background-color: var(--_au-control-hover);
+		border-color: var(--_au-control-hover);
+	}
+
+	.au-button-control--variant-solid:not([aria-disabled="true"]):active {
+		background-color: var(--_au-control-active);
+		border-color: var(--_au-control-active);
+	}
+
+	.au-button-control--variant-outlined {
+		border-color: var(--_au-control-tone);
+	}
+
+	.au-button-control--variant-outlined:not([aria-disabled="true"]):hover {
+		background-color: var(--_au-control-subtle);
+	}
+
+	.au-button-control--variant-outlined:not([aria-disabled="true"]):active {
+		background-color: var(--_au-control-subtle-active);
+	}
+
+	.au-button-control--variant-text {
+		border-color: transparent;
+	}
+
+	.au-button-control--variant-text:not([aria-disabled="true"]):hover {
+		background-color: var(--_au-control-subtle);
+	}
+
+	.au-button-control--variant-text:not([aria-disabled="true"]):active {
+		background-color: var(--_au-control-subtle-active);
+	}
+
+	.au-button-control--size-s {
+		border-radius: var(--radius-s);
+		font-size: var(--font-size-s);
+		gap: var(--space-2);
+		min-block-size: 2.25rem;
+		padding-block: var(--space-1);
+		padding-inline: var(--space-3);
+	}
+
+	.au-button-control--size-m {
+		border-radius: var(--radius-m);
+		font-size: var(--font-size-m);
+		gap: var(--space-2);
+		min-block-size: 2.75rem;
+		padding-block: var(--space-2);
+		padding-inline: var(--space-4);
+	}
+
+	.au-button-control--size-l {
+		border-radius: var(--radius-l);
+		font-size: var(--font-size-l);
+		gap: var(--space-3);
+		min-block-size: 3.25rem;
+		padding-block: var(--space-3);
+		padding-inline: var(--space-6);
+	}
+
+	.au-button-control__label {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.au-button-control__label:empty {
+		display: none;
+	}
+
+	.au-button-control__icon {
+		block-size: 1em;
+		flex: 0 0 1em;
+		inline-size: 1em;
+	}
+
+	.au-button-control:focus-visible {
+		outline: var(--border-width-l) solid var(--color-focus);
+		outline-offset: var(--space-1);
+	}
+
+	.au-button-control[aria-disabled="true"] {
+		cursor: var(--button-unavailable-cursor, not-allowed);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.au-button-control {
+			transition: none;
+		}
+	}
+}
