@@ -1,8 +1,9 @@
 import { Component, signal } from "@angular/core";
+import { LucideArrowRight, LucideSave } from "@lucide/angular";
 import { ButtonComponent, Size, Tone } from "auroras-ui";
 
 @Component({
-	imports: [ButtonComponent],
+	imports: [ButtonComponent, LucideArrowRight, LucideSave],
 	selector: "app-kitchen",
 	styleUrl: "./kitchen.css",
 	templateUrl: "./kitchen.html",

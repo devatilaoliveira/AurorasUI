@@ -69,12 +69,8 @@
 	}
 
 	.button-icon {
-		align-items: center;
 		block-size: 100%;
-		display: flex;
 		inline-size: 100%;
-		justify-content: center;
-		line-height: 1;
 	}
 
 	.submit-row {

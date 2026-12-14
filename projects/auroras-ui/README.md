@@ -109,16 +109,19 @@ Pass optional templates through `labelTemplate`, `leadingIconTemplate`, and `tra
 
 The control fills the inline size allocated by its parent. Place it in a constrained container, grid cell, or flex item to set its width. Label text can wrap and increase the control's height. For a Flexbox or Grid label template, allow its text area to shrink and wrap. Size icon assets relative to their slots so they fit the selected size.
 
+This example uses [`@lucide/angular`](https://lucide.dev/guide/angular/getting-started). Consumers can supply icons from their own library through the same inputs.
+
 ```ts
 import { Component } from "@angular/core";
+import { LucideSave } from "@lucide/angular";
 import { ButtonComponent } from "auroras-ui";
 
 @Component({
-  imports: [ButtonComponent],
+  imports: [ButtonComponent, LucideSave],
   template: `
     <ng-template #label>Save <strong>changes</strong></ng-template>
     <ng-template #saveIcon>
-      <span>✓</span>
+      <svg lucideSave style="display: block; inline-size: 100%; block-size: 100%"></svg>
     </ng-template>
 
     <au-button [labelTemplate]="label" [leadingIconTemplate]="saveIcon" />
