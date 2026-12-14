@@ -1,10 +1,10 @@
 @import "@fontsource-variable/inter";
-
+@import "./fonts.css";
 
 @layer base {
 	:root {
-		/* Inter is bundled locally; system UI fonts remain available as fallbacks. */
-		--font-family-sans: "Inter Variable", Inter, system-ui, sans-serif;
+		--font-family-sans: "Vend Sans", "Inter Variable", Inter, system-ui, sans-serif;
+		--font-family-decorative: "Cinzel Decorative", Georgia, serif;
 
 		--font-size-eyebrow: 0.8rem;
 		--font-size-body: 1rem;

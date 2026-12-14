@@ -20,7 +20,14 @@
             "outputPath": "dist/auroras-kitchen",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "styles": ["src/styles.css", "src/styles/responsiveness.scss"]
+            "styles": ["src/styles.css", "src/styles/responsiveness.scss"],
+            "assets": [
+              {
+                "glob": "**/OFL.txt",
+                "input": "src/assets/fonts",
+                "output": "licenses/fonts"
+              }
+            ]
           },
           "configurations": {
             "production": {

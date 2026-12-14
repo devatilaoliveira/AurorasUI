@@ -1,0 +1,103 @@
+﻿@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-Light.ttf") format("truetype");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-LightItalic.ttf") format("truetype");
+	font-weight: 300;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-Italic.ttf") format("truetype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-Medium.ttf") format("truetype");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-MediumItalic.ttf") format("truetype");
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-SemiBold.ttf") format("truetype");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-SemiBoldItalic.ttf") format("truetype");
+	font-weight: 600;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Vend Sans";
+	src: url("../assets/fonts/vend/VendSans-BoldItalic.ttf") format("truetype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Cinzel Decorative";
+	src: url("../assets/fonts/cinzel/CinzelDecorative-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Cinzel Decorative";
+	src: url("../assets/fonts/cinzel/CinzelDecorative-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Cinzel Decorative";
+	src: url("../assets/fonts/cinzel/CinzelDecorative-Black.ttf") format("truetype");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}

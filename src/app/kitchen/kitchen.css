@@ -14,8 +14,9 @@
 		margin-block-end: var(--space-8);
 	}
 
-	.eyebrow {
+	.wordmark {
 		color: var(--color-primary);
+		font-family: var(--font-family-decorative);
 		font-size: var(--font-size-eyebrow);
 		font-weight: var(--font-weight-bold);
 		letter-spacing: var(--letter-spacing-eyebrow);
@@ -30,9 +31,13 @@
 		overflow-wrap: anywhere;
 	}
 
-	.page-header > p:last-child,
+	.page-header > h1 + p,
 	.demo-copy > p {
 		color: var(--color-muted);
+	}
+
+	.theme-toggle {
+		margin-block-start: var(--space-4);
 	}
 
 	.demo-panel {
@@ -138,14 +143,16 @@
 	}
 
 	.submit-example > input[type="text"] {
-		border: var(--border-width-s) solid var(--color-border);
+		background-color: var(--color-canvas);
+		border: var(--border-width-s) solid var(--color-control-border);
 		border-radius: var(--radius-s);
+		color: var(--color-foreground);
 		font: inherit;
 		inline-size: min(100%, 28rem);
 		padding: var(--space-2) var(--space-3);
 	}
 
-	.availability-toggle {
+	.checkbox-label {
 		align-items: center;
 		display: inline-flex;
 		gap: var(--space-2);
@@ -153,7 +160,7 @@
 		overflow-wrap: anywhere;
 	}
 
-	.availability-toggle > input {
+	.checkbox-label > input {
 		flex: none;
 	}
 

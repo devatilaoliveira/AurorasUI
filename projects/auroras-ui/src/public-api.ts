@@ -4,4 +4,4 @@
 
 export { ButtonComponent, ButtonComponent as AuroraButtonComponent } from "./lib/button/button";
 export type { ButtonVariant } from "./lib/button/button.types";
-export { Size, Tone } from "./lib/ui-contract";
+export { Size, Theme, Tone } from "./lib/ui-contract";

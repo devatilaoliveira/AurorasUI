@@ -1,6 +1,6 @@
-import { Component, signal } from "@angular/core";
+import { Component, DOCUMENT, inject, signal } from "@angular/core";
 import { LucideArrowRight, LucideSave } from "@lucide/angular";
-import { ButtonComponent, Size, Tone } from "auroras-ui";
+import { ButtonComponent, Size, Theme, Tone } from "auroras-ui";
 
 @Component({
 	imports: [ButtonComponent, LucideArrowRight, LucideSave],
@@ -9,6 +9,8 @@ import { ButtonComponent, Size, Tone } from "auroras-ui";
 	templateUrl: "./kitchen.html",
 })
 export class KitchenPage {
+	private readonly document = inject(DOCUMENT);
+	protected readonly darkMode = signal(this.document.documentElement.dataset["theme"] === Theme.Dark);
 	protected readonly sizes = Size;
 	protected readonly tones = Tone;
 	protected readonly status = signal("");
@@ -45,5 +47,10 @@ export class KitchenPage {
 
 	protected onAvailabilityChange(event: Event): void {
 		this.submitPrerequisiteMissing = (event.target as HTMLInputElement).checked;
+	}
+
+	protected setDarkMode(enabled: boolean): void {
+		this.darkMode.set(enabled);
+		this.document.documentElement.dataset["theme"] = enabled ? Theme.Dark : Theme.Light;
 	}
 }

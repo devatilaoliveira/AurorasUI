@@ -1,8 +1,12 @@
 <main class="page u-content-container">
 	<header class="page-header">
-		<p class="eyebrow">AurorasUI</p>
+		<p class="wordmark">AurorasUI</p>
 		<h1>Component kitchen</h1>
 		<p>Small, working examples of the library's public components.</p>
+		<label class="checkbox-label theme-toggle">
+			<input #themeToggle type="checkbox" [checked]="darkMode()" (change)="setDarkMode(themeToggle.checked)" />
+			Dark mode
+		</label>
 	</header>
 
 	<section class="demo-panel" aria-labelledby="button-heading">
@@ -66,7 +70,7 @@
 							aria-label="Save changes"
 						/>
 					</div>
-					<label class="availability-toggle">
+				<label class="checkbox-label">
 						<input
 							type="checkbox"
 							[checked]="submitPrerequisiteMissing"

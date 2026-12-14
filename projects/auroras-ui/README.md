@@ -14,12 +14,12 @@ npm install auroras-ui
 
 | Setting | Supported values |
 | --- | --- |
-| Global theme | The starter supplies light mode. Both modes inherit the application's active theme through its tokens. |
+| Global theme | `Theme.Light` (`light`, default), `Theme.Dark` (`dark`) |
 | Size | `Size.Small` (`s`), `Size.Medium` (`m`), `Size.Large` (`l`) |
 | Variant | `solid`, `outlined`, `text` |
 | Tone | `Tone.Primary` (`primary`), `Tone.Accent` (`accent`) |
 
-Both modes support every listed variant and tone pairing. The package exports the shared enums `Size` and `Tone` and the button-specific `ButtonVariant`. Each size maps to a control-specific minimum height, font size, padding, gap, radius, and icon slot. Angular templates also accept the enum's string values as attributes, such as `size="m"` and `tone="primary"`.
+Action buttons and button-styled links support every listed variant and tone pairing in both themes. The package exports the shared enums `Theme`, `Size`, and `Tone` and the button-specific `ButtonVariant`. Each size maps to a control-specific minimum height, font size, padding, gap, radius, and icon slot. Angular templates also accept the enum's string values as attributes, such as `size="m"` and `tone="primary"`.
 
 Replace earlier `AuroraButtonSize` and `AuroraButtonTone` imports with `Size` and `Tone`.
 
@@ -29,7 +29,7 @@ The application supplies the required tokens. To use the optional starter, impor
 @import "auroras-ui/styles/tokens.css";
 ```
 
-Load global overrides after the starter and apply theme mappings on the application root. The starter derives interaction colors from the active root palette. A replacement foundation must supply the following tokens in every supported theme:
+Set `data-theme="light"` or `data-theme="dark"` on the document's `<html>` element. The starter uses light mode by default and derives interaction colors from the active root palette. To customize a palette or the shared radii, override the corresponding custom properties on the root in your global stylesheet. A replacement foundation must supply the following tokens in every supported theme:
 
 | Role | Required CSS custom properties |
 | --- | --- |

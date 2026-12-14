@@ -11,16 +11,16 @@
 	--space-20: 5rem;
 
 	/* Generic radius, border-width, and shadow scales. */
-	--radius-s: 0.25rem;
-	--radius-m: 0.375rem;
-	--radius-l: 0.5rem;
-	--radius-xl: 0.75rem;
+	--radius-s: 0.0625rem;
+	--radius-m: 0.125rem;
+	--radius-l: 0.1875rem;
+	--radius-xl: 0.25rem;
 	--radius-full: 9999px;
 	--border-width-s: 0.0625rem;
 	--border-width-m: 0.125rem;
 	--border-width-l: 0.1875rem;
-	--shadow-s: 0 0.25rem 1rem rgb(23 32 51 / 6%);
-	--shadow-m: 0 0.75rem 2rem rgb(23 32 51 / 6%);
+	--shadow-s: 0 0.25rem 1rem var(--color-shadow);
+	--shadow-m: 0 0.75rem 2rem var(--color-shadow);
 
 	/* Generic typography and motion tokens used by the controls. */
 	--font-size-s: 0.875rem;
@@ -42,7 +42,9 @@
 	--color-surface: #fff;
 	--color-border: #dfe4ec;
 	--color-divider: #e8ebf0;
+	--color-shadow: color-mix(in srgb, var(--color-foreground) 6%, transparent);
 	--color-focus: var(--color-primary);
+	--color-control-border: color-mix(in srgb, var(--color-muted) 80%, var(--color-border));
 
 	/* Interaction colors derive from the active semantic color roles. */
 	--color-primary-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-foreground));
@@ -55,5 +57,23 @@
 	--color-accent-subtle-active: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface));
 
 		color-scheme: light;
+	}
+
+	:root[data-theme="dark"] {
+		--color-primary: #63a6e9;
+		--color-on-primary: var(--color-canvas);
+		--color-accent: #ac93e6;
+		--color-on-accent: var(--color-canvas);
+		--color-foreground: #fff;
+		--color-muted: #9e9da3;
+		--color-canvas: #000;
+		--color-surface: #2a292f;
+		--color-border: #3a383f;
+		--color-divider: var(--color-border);
+		--color-shadow: color-mix(in srgb, var(--color-canvas) 40%, transparent);
+		--color-accent-subtle: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
+		--color-accent-subtle-active: color-mix(in srgb, var(--color-accent) 11%, var(--color-surface));
+
+		color-scheme: dark;
 	}
 }

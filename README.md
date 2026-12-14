@@ -8,9 +8,11 @@ AurorasUI uses [WCAG 2.2 Level A](https://www.w3.org/TR/WCAG22/#conformance-reqs
 
 ## UI foundations
 
-The [starter tokens](projects/auroras-ui/src/styles/tokens.css) supply the Kitchen's design tokens and light palette. [Layout utilities](src/styles/utilities.css) define its shared content width and default gutter.
+The [starter tokens](projects/auroras-ui/src/styles/tokens.css) supply the Kitchen's light and dark palettes and shared radius scale. The Kitchen starts in light mode. Use its **Dark mode** checkbox to preview the RedSun-inspired palette. [Layout utilities](src/styles/utilities.css) define the shared content width and default gutter.
 
 The Kitchen defines its viewport breakpoints in [`_breakpoints.scss`](src/styles/_breakpoints.scss). It adopts RedSun's `xxs` through `xxl` scale in `rem`, so the thresholds follow the browser's default text size. [`responsiveness.scss`](src/styles/responsiveness.scss) adjusts the page gutters and expands the content width at `lg`, `xl`, and `xxl`. The button examples and form sit side by side when their available width allows it and stack on narrower layouts.
+
+The Kitchen bundles the same fonts as RedSun. The [typography tokens](src/styles/typography.css) use Vend Sans for text and headings in both themes, with Inter and system UI fonts as fallbacks. The AurorasUI wordmark uses Cinzel Decorative. The build ships the license notices for [Vend Sans](src/assets/fonts/vend/OFL.txt) and [Cinzel Decorative](src/assets/fonts/cinzel/OFL.txt).
 
 ## Development
 
