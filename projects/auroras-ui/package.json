@@ -9,6 +9,8 @@
   "sideEffects": ["**/*.css"],
   "exports": {
     ".": "./src/public-api.ts",
-    "./styles/tokens.css": "./styles/tokens.css"
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/layers.css": "./styles/layers.css",
+    "./styles/shell.css": "./styles/shell.css"
   }
 }

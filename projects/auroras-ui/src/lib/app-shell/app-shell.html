@@ -1,0 +1,50 @@
+<a class="skip-link" [href]="'#' + mainId()" tabindex="0" (click)="skipToMain($event)">Skip to main content</a>
+
+<au-top-bar
+	[brand]="brand()"
+	[account]="account()"
+	[actions]="visibleActions()"
+	[actionBar]="actionBar()"
+	[back]="back()"
+	[backPending]="backPending()"
+	[navigationId]="navId()"
+	[navigationOpen]="navigationOpen()"
+	(navigationRequested)="requestNavigation()"
+	(backRequested)="goBack()"
+	(itemActivated)="activateItem($event)"
+/>
+
+<ng-template #navigation>
+	<au-sidebar
+		[groups]="visibleGroups()"
+		[bottomGroup]="visibleBottomGroup()"
+		[sectionId]="sectionId()"
+		[currentItemId]="currentItemId()"
+		[groupIdPrefix]="navId()"
+		[compact]="wide() && wideState() === 'compact'"
+		[modal]="!wide()"
+		(drawerRequested)="requestSidebar()"
+		(itemActivated)="activateSidebarItem($event.item, $event.event)"
+	/>
+</ng-template>
+
+<div class="shell-body" [class.with-sidebar]="wide() && navigationOpen()" [class.compact]="wideState() === 'compact'">
+	@if (wide()) {
+		<div class="inline-sidebar" [id]="navId()" [hidden]="!navigationOpen()">
+			<ng-container [ngTemplateOutlet]="navigation" />
+		</div>
+	} @else {
+		<dialog
+			#drawer
+			class="drawer"
+			[id]="navId()"
+			aria-label="Navigation"
+			(cancel)="onDialogCancel($event)"
+			(pointerdown)="onDialogPointerDown($event)"
+			(pointerup)="onDialogPointerUp($event)"
+		>
+			<ng-container [ngTemplateOutlet]="navigation" />
+		</dialog>
+	}
+	<main #main [id]="mainId()" tabindex="-1"><ng-content /></main>
+</div>

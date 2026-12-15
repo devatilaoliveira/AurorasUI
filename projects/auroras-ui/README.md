@@ -1,6 +1,6 @@
 # AurorasUI
 
-An Angular component library with accessible buttons and button-styled links.
+An Angular component library with a responsive application shell, accessible buttons, and button-styled links.
 
 ## Install from npm
 
@@ -8,7 +8,7 @@ An Angular component library with accessible buttons and button-styled links.
 npm install auroras-ui
 ```
 
-`@angular/router` is a peer dependency because `ButtonComponent` supports Angular navigation through its `route` input.
+`@angular/router` is a peer dependency for the application shell and the button's `route` input.
 
 ## Shared UI contract
 
@@ -137,6 +137,8 @@ The icon slots hide their decorative content from assistive technology. Icon-onl
 
 Set `as="a"` on `au-button` to render a native anchor. Use `route` for Angular routes or `href` for regular destinations. `route` takes precedence when both are supplied. The component applies Angular's `RouterLink` to the inner anchor and forwards common anchor attributes such as `target`, `rel`, `download`, and `hrefLang`.
 
+Use `[linkTabIndex]="0"` to explicitly include the anchor in sequential keyboard navigation. `[linkTabIndex]="-1"` allows programmatic focus and removes the anchor from the sequential tab order while available. The default uses the browser's native link behavior.
+
 ```ts
 import { Component } from "@angular/core";
 import { ButtonComponent } from "auroras-ui";
@@ -157,10 +159,66 @@ export class ExamplePage {
 }
 ```
 
-When a link is unavailable, the component removes its destination, adds `role="link"`, `tabindex="0"`, and `aria-disabled="true"`, and blocks click handlers. When it becomes available, the destination returns and those temporary attributes are removed. Keep `as` and the destination set while toggling `unavailable`. A link needs an accessible name from its visible content or `aria-label`.
+When a link is unavailable, the component removes its destination, adds `role="link"`, `tabindex="0"`, and `aria-disabled="true"`, and blocks click handlers. When it becomes available, the destination and configured tab behavior return. Keep `as` and the destination set while toggling `unavailable`. A link needs an accessible name from its visible content or `aria-label`.
 
 To migrate from `au-button-link`, import `ButtonComponent`, use `<au-button as="a">`, and rename any `[routerLink]` binding to `[route]`. Existing `AuroraButtonComponent` imports resolve to the same component.
 
+## Application shell
+
+Import `AppShellComponent` at the application root and project the router outlet into it. The shell supplies the single `<main>` landmark, skip link, top bar, and navigation. Routed pages provide their own `h1` and resource actions.
+
+```ts
+import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import { AppShellComponent, AppShellGroup } from "auroras-ui";
+
+@Component({
+	selector: "app-root",
+	imports: [AppShellComponent, RouterOutlet],
+	template: `
+		<au-app-shell brand="Workspace" [groups]="groups" fallbackRoute="/reports">
+			<router-outlet />
+		</au-app-shell>
+	`,
+})
+export class App {
+	readonly groups: readonly AppShellGroup[] = [{
+		id: "workspace",
+		label: "Workspace",
+		items: [{ id: "reports", kind: "route", route: "/reports", label: "Reports", sectionId: "reports" }],
+	}];
+}
+```
+
+- Supply `actions` for application-wide controls and `bottomGroup` for destinations or commands such as Settings and Sign out. `account` takes a display `name` and optional `detail`. Choose `kind: "route"` with an absolute Angular URL or `UrlTree`, `kind: "url"` with an `href`, or `kind: "command"`. Handle commands through `(actionActivated)`, which emits the item ID. Give items stable IDs unique across the sidebar and group IDs unique across the supplied groups. Set `unavailable` for a visible control that is temporarily unavailable.
+- Give each item a meaningful `label` and supply a decorative icon through an optional Angular `TemplateRef`. Fit the asset to the button's icon slot with `inline-size` and `block-size` of `100%`. When no icon is supplied, the sidebar uses the first character of the label. Compact navigation keeps the full accessible name, shows it on hover and focus, and offers **Expand sidebar** to reveal all labels.
+- Set a route's document title with Angular's `title`. Put `AppShellRouteData` in `data.appShell` for `sectionId`, `actionBar`, `showBack`, and `returnTo`. Children can override parent settings. A matching section highlights its navigation item on detail routes. The shell announces one exact path match as the current page, ignoring query parameters and fragments for that announcement. `actionBar` defaults to `standard` and also accepts `sticky` or `hidden`. The navigation trigger remains available in each mode.
+- Set `showBack` to surface the return control. `returnTo` makes it a link to a predictable destination. An Angular URL or `UrlTree` can include the originating list's filters and page. With no explicit destination, the Back button uses browser history when the previous entry is known to belong to the app and uses `fallbackRoute` otherwise. The fallback defaults to `/`.
+- For context-dependent items, set `capability` on the item, pass an active `context` with its unique `requestId`, and provide the matching `capabilities` snapshot. Change the request ID before starting each request, including requests for a context that was previously active. The shell filters protected entries while the active request loads and ignores late snapshots for other requests. The application supplies the data and the backend enforces operation access.
+
+At `64rem` and wider, the sidebar starts compact and can expand or hide. The shell remembers the wide choice while mounted. At narrower widths, **Show navigation** opens a modal drawer. Escape and backdrop dismissal return focus to the opener and preserve the page's scroll position. A successful route change from the open drawer moves focus to the new heading or main landmark. `idPrefix` defaults to `au-shell` and controls the main, drawer, and group IDs.
+
+### Shell styles
+
+Import the starter styles once from the application's global stylesheet. Load your reset before the starter and apply your application typography and visible focus defaults at the root.
+
+```css
+@import "auroras-ui/styles/tokens.css";
+@import "auroras-ui/styles/layers.css";
+@import "auroras-ui/styles/shell.css";
+```
+
+If you provide replacement foundation styles, keep the button tokens and supply the shell's additional tokens in each theme.
+
+| Role | Additional CSS custom properties |
+| --- | --- |
+| Shell dimensions | `--layout-topbar-min-height`, `--layout-sidebar-compact-width`, `--layout-sidebar-expanded-width` |
+| Surfaces and borders | `--color-canvas`, `--color-surface`, `--color-foreground`, `--color-muted`, `--color-border`, `--color-divider`, `--color-backdrop`, `--color-control-border`, `--shadow-s` |
+| Stacking order | `--layer-base`, `--layer-sticky`, `--layer-dropdown` |
+| Motion | `--motion-duration-standard` |
+
+Use the optional `--app-shell-brand-font` custom property to set a wordmark font. The bar inherits the application font by default. [CoreDoctrines navigation outline](../../../CoreDoctrines/frontend/navigation-outline.md)
+
 ## Example application
 
-Run the kitchen app with `npm start`. It demonstrates the shared appearance, a wrapping label with two icons, native and router links, an availability toggle, and a guarded form that shows a consumer-provided pending spinner.
+Run the kitchen app with `npm start`. The application uses the shell at its root. The Kitchen page includes the theme toggle, button examples, native and router links, and a guarded form that shows a consumer-provided pending spinner.

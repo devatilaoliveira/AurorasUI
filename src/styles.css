@@ -3,7 +3,8 @@
 @import "./styles/reset.css";
 @import "auroras-ui/styles/tokens.css";
 @import "./styles/typography.css";
-@import "./styles/layers.css";
+@import "auroras-ui/styles/layers.css";
+@import "auroras-ui/styles/shell.css";
 @import "./styles/global.css";
 @import "./styles/utilities.css";
 @import "./styles/animation.css";

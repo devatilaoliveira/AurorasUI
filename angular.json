@@ -99,6 +99,16 @@
                 "glob": "tokens.css",
                 "input": "projects/auroras-ui/src/styles",
                 "output": "styles"
+              },
+              {
+                "glob": "layers.css",
+                "input": "projects/auroras-ui/src/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "shell.css",
+                "input": "projects/auroras-ui/src/styles",
+                "output": "styles"
               }
             ]
           },

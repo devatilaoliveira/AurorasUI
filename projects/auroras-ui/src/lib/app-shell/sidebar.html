@@ -1,0 +1,92 @@
+<ng-template #drawerIcon>
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		@if (modal()) {
+			<path d="m6 6 12 12M18 6 6 18" />
+		} @else {
+			<rect x="3" y="4" width="18" height="16" rx="2" />
+			<path d="M9 4v16" />
+			<path [attr.d]="compact() ? 'm13 9 3 3-3 3' : 'm16 9-3 3 3 3'" />
+		}
+	</svg>
+</ng-template>
+
+<ng-template #navigationGroup let-group>
+	<div class="sidebar-group" role="group" [attr.aria-labelledby]="groupHeadingId(group.id)">
+		<h2 [id]="groupHeadingId(group.id)">{{ group.label }}</h2>
+		<ul role="list">
+			@for (item of group.items; track item.id) {
+				<li
+					#owner
+					class="sidebar-item"
+					[class.selected]="item.id === currentItemId() || (item.kind === 'route' && item.sectionId && item.sectionId === sectionId())"
+					(pointerenter)="showTooltip(owner, item.label)"
+					(pointerleave)="scheduleTooltipRelease()"
+					(focusin)="showTooltip(owner, item.label)"
+					(focusout)="scheduleTooltipRelease()"
+				>
+					<ng-template #initials><span class="initials">{{ item.label.slice(0, 1) }}</span></ng-template>
+					<au-button
+						[as]="item.kind === 'command' ? 'button' : 'a'"
+						[route]="item.kind === 'route' ? item.route : null"
+						[href]="item.kind === 'url' ? item.href : null"
+						[target]="item.kind === 'url' ? item.target : undefined"
+						[rel]="item.kind === 'url' ? (item.rel ?? null) : null"
+						[linkTabIndex]="0"
+						[unavailable]="item.unavailable ?? false"
+						[aria-label]="item.label"
+						[aria-current]="item.id === currentItemId() ? 'page' : null"
+						[leadingIconTemplate]="item.icon ?? initials"
+						variant="text"
+						(click)="itemActivated.emit({ item, event: $event })"
+					>{{ compact() ? '' : item.label }}</au-button>
+				</li>
+			}
+		</ul>
+	</div>
+</ng-template>
+
+<nav
+	class="sidebar"
+	[class.compact]="compact()"
+	aria-label="Main navigation"
+	(scroll)="positionTooltip()"
+>
+	@let toggleLabel = modal() ? 'Hide navigation' : (compact() ? 'Expand sidebar' : 'Collapse sidebar');
+	<div
+		#toggleOwner
+		class="sidebar-toggle"
+		(pointerenter)="showTooltip(toggleOwner, toggleLabel)"
+		(pointerleave)="scheduleTooltipRelease()"
+		(focusin)="showTooltip(toggleOwner, toggleLabel)"
+		(focusout)="scheduleTooltipRelease()"
+	>
+		<au-button
+			variant="text"
+			[aria-label]="toggleLabel"
+			[leadingIconTemplate]="drawerIcon"
+			(click)="dismissTooltip(); drawerRequested.emit()"
+		>{{ compact() ? '' : toggleLabel }}</au-button>
+	</div>
+
+	@if (groups().length) {
+		<div class="sidebar-list" (scroll)="positionTooltip()">
+			@for (group of groups(); track group.id) {
+				<ng-container [ngTemplateOutlet]="navigationGroup" [ngTemplateOutletContext]="{ $implicit: group }" />
+			}
+		</div>
+	}
+
+	@if (bottomGroup(); as group) {
+		<div class="sidebar-footer">
+			<ng-container [ngTemplateOutlet]="navigationGroup" [ngTemplateOutletContext]="{ $implicit: group }" />
+		</div>
+	}
+</nav>
+
+<div
+	#tooltip
+	popover="manual"
+	class="sidebar-tooltip"
+	aria-hidden="true"
+	(pointerleave)="scheduleTooltipRelease()"
+>{{ tooltipLabel() }}</div>

@@ -43,6 +43,7 @@
 	--color-border: #dfe4ec;
 	--color-divider: #e8ebf0;
 	--color-shadow: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+	--color-backdrop: color-mix(in srgb, var(--color-foreground) 50%, transparent);
 	--color-focus: var(--color-primary);
 	--color-control-border: color-mix(in srgb, var(--color-muted) 80%, var(--color-border));
 
@@ -71,6 +72,7 @@
 		--color-border: #3a383f;
 		--color-divider: var(--color-border);
 		--color-shadow: color-mix(in srgb, var(--color-canvas) 40%, transparent);
+		--color-backdrop: color-mix(in srgb, var(--color-canvas) 72%, transparent);
 		--color-accent-subtle: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
 		--color-accent-subtle-active: color-mix(in srgb, var(--color-accent) 11%, var(--color-surface));
 

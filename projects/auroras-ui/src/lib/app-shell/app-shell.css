@@ -1,0 +1,127 @@
+@layer au.components {
+	:host {
+		--_au-chrome-height: var(--layout-topbar-min-height);
+		--_au-sticky-actions-height: 0px;
+		--_au-sticky-offset: calc(var(--_au-chrome-height) + var(--_au-sticky-actions-height));
+
+		background-color: var(--color-canvas);
+		color: var(--color-foreground);
+		display: block;
+		min-block-size: 100dvh;
+	}
+
+	.skip-link {
+		background-color: var(--color-surface);
+		color: var(--color-primary);
+		inset-block-start: var(--space-2);
+		inset-inline-start: var(--space-2);
+		padding: var(--space-2) var(--space-3);
+		position: fixed;
+		z-index: var(--layer-dropdown);
+	}
+
+	.skip-link:not(:focus) {
+		clip-path: inset(50%);
+	}
+
+	.shell-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.shell-body.with-sidebar {
+		grid-template-columns: var(--layout-sidebar-expanded-width) minmax(0, 1fr);
+	}
+
+	.shell-body.with-sidebar.compact {
+		grid-template-columns: var(--layout-sidebar-compact-width) minmax(0, 1fr);
+	}
+
+	main {
+		min-block-size: calc(100dvh - var(--_au-sticky-offset));
+		min-inline-size: 0;
+		scroll-margin-block-start: var(--_au-sticky-offset);
+	}
+
+	.inline-sidebar,
+	.drawer {
+		background-color: var(--color-surface);
+		border: 0;
+		border-inline-end: var(--border-width-s) solid var(--color-border);
+		box-sizing: border-box;
+		color: var(--color-foreground);
+	}
+
+	.inline-sidebar {
+		block-size: calc(100dvh - var(--_au-sticky-offset));
+		inset-block-start: var(--_au-sticky-offset);
+		position: sticky;
+		z-index: var(--layer-base);
+	}
+
+	.inline-sidebar[hidden] {
+		display: none;
+	}
+
+	.drawer {
+		--_au-drawer-start: -100%;
+
+		block-size: 100dvh;
+		inline-size: min(var(--layout-sidebar-expanded-width), calc(100% - var(--space-4)));
+		inset-block-start: 0;
+		inset-inline: 0 auto;
+		margin: 0;
+		max-block-size: none;
+		max-inline-size: none;
+		overflow: hidden;
+		padding: 0;
+		position: fixed;
+		transform: translateX(var(--_au-drawer-start));
+	}
+
+	.drawer:dir(rtl) {
+		--_au-drawer-start: 100%;
+	}
+
+	.drawer[open] {
+		transform: translateX(0);
+	}
+
+	.drawer:not([open]),
+	.drawer:not([open])::backdrop {
+		pointer-events: none;
+	}
+
+	.drawer::backdrop {
+		background-color: var(--color-backdrop);
+		opacity: 0;
+	}
+
+	.drawer[open]::backdrop {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.drawer {
+			/* Discrete transitions keep the closing dialog visible on browsers that support them. */
+			transition: transform var(--motion-duration-standard) var(--motion-easing-standard),
+				display var(--motion-duration-standard) allow-discrete, overlay var(--motion-duration-standard) allow-discrete;
+		}
+
+		.drawer::backdrop {
+			transition: opacity var(--motion-duration-fast) var(--motion-easing-standard),
+				display var(--motion-duration-fast) allow-discrete, overlay var(--motion-duration-fast) allow-discrete;
+		}
+
+		/* eslint-disable-next-line css/use-baseline -- Browsers without starting styles open the drawer immediately. */
+		@starting-style {
+			.drawer[open] {
+				transform: translateX(var(--_au-drawer-start));
+			}
+
+			.drawer[open]::backdrop {
+				opacity: 0;
+			}
+		}
+	}
+}

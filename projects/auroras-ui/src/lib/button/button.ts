@@ -42,6 +42,7 @@ export class ButtonComponent {
 	@Input() download: string | boolean | null = null;
 	@Input() hrefLang: string | null = null;
 	@Input() referrerPolicy: string | null = null;
+	@Input() linkTabIndex: -1 | 0 | null = null;
 
 	@Input({ transform: booleanAttribute })
 	set unavailable(value: boolean) {
@@ -62,6 +63,8 @@ export class ButtonComponent {
 
 	@Input("aria-label") ariaLabel: string | null = null;
 	@Input("aria-describedby") ariaDescribedby: string | null = null;
+	@Input("aria-controls") ariaControls: string | null = null;
+	@Input("aria-expanded") ariaExpanded: boolean | null = null;
 	@Input("aria-pressed") ariaPressed: boolean | "mixed" | null = null;
 	@Input("aria-current") ariaCurrent: string | null = null;
 
@@ -72,8 +75,8 @@ export class ButtonComponent {
 		return `au-button-control au-button-control--variant-${this.variant} au-button-control--tone-${this.tone} au-button-control--size-${this.size}`;
 	}
 
-	protected get unavailableTabIndex(): string | null {
-		return this.unavailable || this.wasUnavailable() ? "0" : null;
+	protected get anchorTabIndex(): number | null {
+		return this.unavailable || this.wasUnavailable() ? 0 : this.linkTabIndex;
 	}
 
 	protected get downloadAttribute(): string | null {

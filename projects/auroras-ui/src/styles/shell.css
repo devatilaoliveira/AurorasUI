@@ -1,0 +1,14 @@
+@layer base {
+	:root {
+		--layout-topbar-min-height: 3.5rem;
+		--layout-sidebar-compact-width: 4.5rem;
+		--layout-sidebar-expanded-width: 17.5rem;
+		--motion-duration-standard: 180ms;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--motion-duration-standard: 0ms;
+		}
+	}
+}

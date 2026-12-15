@@ -27,6 +27,8 @@
 		[attr.aria-disabled]="unavailable ? 'true' : null"
 		[attr.aria-label]="ariaLabel"
 		[attr.aria-describedby]="ariaDescribedby"
+		[attr.aria-controls]="ariaControls"
+		[attr.aria-expanded]="ariaExpanded"
 		[attr.aria-pressed]="ariaPressed"
 		(click)="onControlClick($event)"
 	>
@@ -35,7 +37,7 @@
 } @else if (route !== null) {
 	<a
 		[class]="appearanceClasses"
-		[attr.tabindex]="unavailableTabIndex"
+		[attr.tabindex]="anchorTabIndex"
 		[routerLink]="unavailable ? null : route"
 		[queryParams]="queryParams"
 		[fragment]="fragment"
@@ -61,7 +63,7 @@
 } @else {
 	<a
 		[class]="appearanceClasses"
-		[attr.tabindex]="unavailableTabIndex"
+		[attr.tabindex]="anchorTabIndex"
 		[attr.href]="unavailable ? null : href"
 		[attr.target]="target ?? null"
 		[attr.rel]="rel"

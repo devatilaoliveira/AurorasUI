@@ -1,0 +1,74 @@
+@layer au.components {
+	:host {
+		display: contents;
+	}
+
+	.top-bar,
+	.action-row {
+		align-items: center;
+		background-color: var(--color-surface);
+		border-block-end: var(--border-width-s) solid var(--color-border);
+		box-sizing: border-box;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-3);
+		padding: var(--space-1) var(--space-4);
+		--button-focus-offset: 0px;
+	}
+
+	.top-bar {
+		inset-block-start: 0;
+		max-block-size: max(var(--layout-topbar-min-height), 35dvh);
+		min-block-size: var(--layout-topbar-min-height);
+		overflow-y: auto;
+		position: sticky;
+		z-index: var(--layer-sticky);
+	}
+
+	.navigation-toggle {
+		flex: none;
+		inline-size: auto;
+		--button-inline-padding: var(--space-3);
+	}
+
+	.navigation-toggle svg {
+		display: block;
+		inline-size: 100%;
+	}
+
+	.brand {
+		flex: 1 1 8rem;
+		font-family: var(--app-shell-brand-font, inherit);
+		font-weight: var(--font-weight-semibold);
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.account {
+		display: grid;
+		font-size: var(--font-size-s);
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.account span {
+		color: var(--color-muted);
+	}
+
+	.action-row[hidden] {
+		display: none;
+	}
+
+	.action-row.sticky {
+		inset-block-start: var(--_au-chrome-height);
+		max-block-size: 40dvh;
+		overflow-y: auto;
+		position: sticky;
+		z-index: var(--layer-sticky);
+	}
+
+	.action-row au-button {
+		inline-size: auto;
+		max-inline-size: 100%;
+	}
+}

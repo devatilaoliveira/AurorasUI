@@ -1,13 +1,11 @@
 @layer base {
 	:root {
-		--motion-duration-standard: 180ms;
 		--motion-duration-slow: 240ms;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		:root {
 			--motion-duration-fast: 0ms;
-			--motion-duration-standard: 0ms;
 			--motion-duration-slow: 0ms;
 		}
 	}

@@ -2,6 +2,8 @@
 
 AurorasUI is an Angular component library in development. The `auroras-kitchen` application is its local component kitchen.
 
+The Kitchen mounts `au-app-shell` around its router outlet. Open the Kitchen at different viewport widths to use the inline sidebar or narrow modal drawer. [AppShell API and styles](projects/auroras-ui/README.md#application-shell)
+
 ## Accessibility target
 
 AurorasUI uses [WCAG 2.2 Level A](https://www.w3.org/TR/WCAG22/#conformance-reqs) as its project-selected baseline. Verify conformance in the consuming application's full pages and workflows.

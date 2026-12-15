@@ -1,0 +1,57 @@
+<ng-template #navigationIcon>
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+		<path d="M4 6h16M4 12h16M4 18h16" />
+	</svg>
+</ng-template>
+
+<header #header class="top-bar">
+	<au-button
+		class="navigation-toggle"
+		variant="text"
+		[aria-label]="navigationOpen() ? 'Hide navigation' : 'Show navigation'"
+		[aria-controls]="navigationId()"
+		[aria-expanded]="navigationOpen()"
+		[leadingIconTemplate]="navigationIcon"
+		(click)="navigationRequested.emit()"
+	/>
+	<span class="brand">{{ brand() }}</span>
+	@if (account(); as summary) {
+		<div class="account">
+			<strong>{{ summary.name }}</strong>
+			@if (summary.detail) {
+				<span>{{ summary.detail }}</span>
+			}
+		</div>
+	}
+</header>
+
+<div
+	#actionRow
+	class="action-row"
+	[class.sticky]="actionBar() === 'sticky'"
+	[hidden]="actionBar() === 'hidden' || (actions().length === 0 && back() === undefined)"
+	role="group"
+	aria-label="Application actions"
+>
+	@if (back() !== undefined) {
+		@if (back(); as destination) {
+			<au-button as="a" [route]="destination" [linkTabIndex]="0" variant="text">Back</au-button>
+		} @else {
+			<au-button variant="text" [unavailable]="backPending()" (click)="backRequested.emit()">Back</au-button>
+		}
+	}
+	@for (item of actions(); track item.id) {
+		<au-button
+			[as]="item.kind === 'command' ? 'button' : 'a'"
+			[route]="item.kind === 'route' ? item.route : null"
+			[href]="item.kind === 'url' ? item.href : null"
+			[target]="item.kind === 'url' ? item.target : undefined"
+			[rel]="item.kind === 'url' ? (item.rel ?? null) : null"
+			[linkTabIndex]="0"
+			[unavailable]="item.unavailable ?? false"
+			[leadingIconTemplate]="item.icon ?? null"
+			variant="text"
+			(click)="itemActivated.emit(item)"
+		>{{ item.label }}</au-button>
+	}
+</div>
