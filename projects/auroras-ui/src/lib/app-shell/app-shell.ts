@@ -1,7 +1,7 @@
 import { isPlatformBrowser, Location, PlatformLocation, ViewportScroller } from "@angular/common";
 import {
 	afterEveryRender, afterNextRender, Component, computed, DestroyRef, DOCUMENT,
-	ElementRef, inject, input, linkedSignal, output, PLATFORM_ID, signal, viewChild,
+	ElementRef, inject, input, linkedSignal, output, PLATFORM_ID, signal, TemplateRef, viewChild,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, UrlTree } from "@angular/router";
@@ -28,6 +28,7 @@ const emptyCapabilities: ReadonlySet<string> = new Set();
 })
 export class AppShellComponent {
 	readonly brand = input.required<string>();
+	readonly brandIconTemplate = input<TemplateRef<unknown> | null>(null);
 	readonly groups = input<readonly AppShellGroup[]>([]);
 	readonly bottomGroup = input<AppShellGroup | null>(null);
 	readonly account = input<AppShellAccount | null>(null);

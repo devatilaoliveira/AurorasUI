@@ -37,11 +37,26 @@
 	}
 
 	.brand {
+		align-items: center;
+		display: flex;
 		flex: 1 1 8rem;
 		font-family: var(--app-shell-brand-font, inherit);
 		font-weight: var(--font-weight-semibold);
+		gap: var(--space-2);
 		min-inline-size: 0;
 		overflow-wrap: anywhere;
+	}
+
+	.brand-icon {
+		block-size: 1.75rem;
+		flex: none;
+		inline-size: 1.75rem;
+	}
+
+	.brand-icon > :where(*) {
+		block-size: 100%;
+		display: block;
+		inline-size: 100%;
 	}
 
 	.account {

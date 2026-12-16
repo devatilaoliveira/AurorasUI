@@ -1,0 +1,9 @@
+@layer kitchen {
+	.auroras-brand-mark {
+		background-color: var(--color-foreground);
+		block-size: 100%;
+		inline-size: 100%;
+		-webkit-mask: url("/assets/auroras-mark.svg") center / contain no-repeat;
+		mask: url("/assets/auroras-mark.svg") center / contain no-repeat;
+	}
+}

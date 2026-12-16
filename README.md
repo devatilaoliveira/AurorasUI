@@ -14,7 +14,7 @@ The [starter tokens](projects/auroras-ui/src/styles/tokens.css) supply the Kitch
 
 The Kitchen defines its viewport breakpoints in [`_breakpoints.scss`](src/styles/_breakpoints.scss). It adopts RedSun's `xxs` through `xxl` scale in `rem`, so the thresholds follow the browser's default text size. [`responsiveness.scss`](src/styles/responsiveness.scss) adjusts the page gutters and expands the content width at `lg`, `xl`, and `xxl`. The button examples and form sit side by side when their available width allows it and stack on narrower layouts.
 
-The Kitchen bundles the same fonts as RedSun. The [typography tokens](src/styles/typography.css) use Vend Sans for text and headings in both themes, with Inter and system UI fonts as fallbacks. The AurorasUI wordmark uses Cinzel Decorative. The build ships the license notices for [Vend Sans](src/assets/fonts/vend/OFL.txt) and [Cinzel Decorative](src/assets/fonts/cinzel/OFL.txt).
+The Kitchen bundles the same fonts as RedSun. The [typography tokens](src/styles/typography.css) use Vend Sans for text and headings in both themes, with Inter and system UI fonts as fallbacks. The AurorasUI wordmark uses Cinzel Decorative with a single-color ring-and-rays mark. The mark follows the foreground token in the header. The favicon is black in light mode and white in dark mode, following the browser's color-scheme preference. The build ships the license notices for [Vend Sans](src/assets/fonts/vend/OFL.txt) and [Cinzel Decorative](src/assets/fonts/cinzel/OFL.txt).
 
 ## Development
 

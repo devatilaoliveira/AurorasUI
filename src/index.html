@@ -5,6 +5,27 @@
   <title>AurorasUI</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="app-favicon-svg" rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link id="app-favicon-png-32" rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link id="app-favicon-png-16" rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link id="app-favicon-ico" rel="icon" href="favicon.ico">
+  <script>
+    const faviconColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const faviconLinks = Array.from(document.querySelectorAll('link[rel="icon"]'), (link) => ({
+      link,
+      lightHref: link.getAttribute("href"),
+    }));
+
+    function updateFavicons({ matches: dark }) {
+      for (const { link, lightHref } of faviconLinks) {
+        link.href = dark ? lightHref.replace("favicon", "favicon-dark") : lightHref;
+      }
+    }
+
+    updateFavicons(faviconColorScheme);
+    faviconColorScheme.addEventListener("change", updateFavicons);
+  </script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <app-root></app-root>

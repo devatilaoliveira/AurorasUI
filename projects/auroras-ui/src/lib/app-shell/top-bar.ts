@@ -1,15 +1,17 @@
-import { Component, ElementRef, input, output, viewChild } from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
+import { Component, ElementRef, input, output, TemplateRef, viewChild } from "@angular/core";
 import { ButtonComponent } from "../button/button";
 import { AppShellAccount, AppShellActionBar, AppShellItem, AppShellRoute } from "./app-shell.types";
 
 @Component({
 	selector: "au-top-bar",
-	imports: [ButtonComponent],
+	imports: [ButtonComponent, NgTemplateOutlet],
 	templateUrl: "./top-bar.html",
 	styleUrl: "./top-bar.css",
 })
 export class TopBarComponent {
 	readonly brand = input.required<string>();
+	readonly brandIconTemplate = input<TemplateRef<unknown> | null>(null);
 	readonly account = input<AppShellAccount | null>(null);
 	readonly actions = input.required<readonly AppShellItem[]>();
 	readonly actionBar = input.required<AppShellActionBar>();

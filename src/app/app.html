@@ -2,8 +2,13 @@
 	<svg lucideLayoutGrid aria-hidden="true" style="display: block; width: 100%; height: 100%"></svg>
 </ng-template>
 
+<ng-template #aurorasBrandIcon>
+	<span class="auroras-brand-mark"></span>
+</ng-template>
+
 <au-app-shell
 	brand="AurorasUI"
+	[brandIconTemplate]="brandIconTemplate() ?? null"
 	[groups]="groups()"
 	fallbackRoute="/kitchen"
 	style="--app-shell-brand-font: var(--font-family-decorative)"

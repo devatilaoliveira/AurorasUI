@@ -14,7 +14,12 @@
 		[leadingIconTemplate]="navigationIcon"
 		(click)="navigationRequested.emit()"
 	/>
-	<span class="brand">{{ brand() }}</span>
+	<span class="brand">
+		@if (brandIconTemplate(); as brandIcon) {
+			<span class="brand-icon" aria-hidden="true"><ng-container [ngTemplateOutlet]="brandIcon" /></span>
+		}
+		<span>{{ brand() }}</span>
+	</span>
 	@if (account(); as summary) {
 		<div class="account">
 			<strong>{{ summary.name }}</strong>

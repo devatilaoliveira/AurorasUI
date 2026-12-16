@@ -23,6 +23,10 @@
             "styles": ["src/styles.css", "src/styles/responsiveness.scss"],
             "assets": [
               {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
                 "glob": "**/OFL.txt",
                 "input": "src/assets/fonts",
                 "output": "licenses/fonts"
