@@ -1,4 +1,4 @@
-@layer kitchen {
+﻿@layer kitchen {
 	:host {
 		display: block;
 		color: var(--color-foreground);
@@ -6,168 +6,18 @@
 	}
 
 	.page {
-		padding-block: clamp(var(--space-8), 8vw, var(--space-20));
+		padding-block: var(--space-6) var(--space-12);
 	}
 
-	.page-header {
-		margin-block-end: var(--space-8);
-	}
-
-	h1 {
-		font-size: var(--font-size-display);
-		letter-spacing: var(--letter-spacing-display);
-		margin-block-end: var(--space-2);
-		overflow-wrap: anywhere;
-	}
-
-	.page-header > h1 + p,
-	.demo-copy > p {
-		color: var(--color-muted);
-	}
-
-	.theme-toggle {
-		margin-block-start: var(--space-4);
-	}
-
-	.demo-panel {
-		background-color: var(--color-surface);
-		border: var(--border-width-s) solid var(--color-border);
-		border-radius: var(--radius-xl);
-		box-shadow: var(--shadow-m);
-		padding-block: clamp(var(--space-4), 4vw, var(--space-6));
-		padding-inline: min(4vw, var(--space-6));
-	}
-
-	h2 {
-		font-size: var(--font-size-section);
-		margin-block-end: var(--space-2);
-	}
-
-	.demo-content {
+	.kitchen-header {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-6);
-		margin-block-start: var(--space-6);
+		justify-content: flex-end;
+		margin-block-end: var(--space-4);
 	}
 
-	.button-examples {
-		flex: 2 1 36rem;
-		min-inline-size: 0;
-	}
-
-	.button-row {
-		align-items: start;
-		display: grid;
-		gap: var(--space-3);
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-	}
-
-	.button-icon {
-		block-size: 100%;
-		inline-size: 100%;
-	}
-
-	.submit-row {
-		align-items: flex-start;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-3);
-		margin-block-start: var(--space-6);
-	}
-
-	.submit-control {
-		inline-size: min(100%, 12rem);
-	}
-
-	.save-pending {
-		--button-unavailable-cursor: progress;
-	}
-
-	.save-label {
-		display: block;
-		position: relative;
-	}
-
-	.save-label-hidden {
-		visibility: hidden;
-	}
-
-	.save-spinner {
-		block-size: 1em;
-		border: var(--border-width-m) solid currentColor;
-		border-inline-end-color: transparent;
-		border-radius: var(--radius-full);
-		inline-size: 1em;
-		inset: 0;
-		margin: auto;
-		position: absolute;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.save-spinner {
-			animation: save-spin 800ms linear infinite;
-		}
-	}
-
-	@keyframes save-spin {
-		to {
-			transform: rotate(1turn);
-		}
-	}
-
-	.submit-example {
-		flex: 1 1 26rem;
-		min-inline-size: 0;
-	}
-
-	.submit-example > h3 {
-		font-size: var(--font-size-l);
-		margin-block-end: var(--space-3);
-	}
-
-	.submit-example > label {
-		display: block;
-		font-weight: var(--font-weight-semibold);
-		margin-block-end: var(--space-2);
-	}
-
-	.submit-example > input[type="text"] {
-		background-color: var(--color-canvas);
-		border: var(--border-width-s) solid var(--color-control-border);
-		border-radius: var(--radius-s);
-		color: var(--color-foreground);
-		font: inherit;
-		inline-size: min(100%, 28rem);
-		padding: var(--space-2) var(--space-3);
-	}
-
-	.checkbox-label {
-		align-items: center;
+	.kitchen-header label {
 		display: inline-flex;
+		align-items: center;
 		gap: var(--space-2);
-		min-inline-size: 0;
-		overflow-wrap: anywhere;
-	}
-
-	.checkbox-label > input {
-		flex: none;
-	}
-
-	.submit-reason {
-		color: var(--color-muted);
-		margin-block-start: var(--space-3);
-	}
-
-	.link-reason {
-		color: var(--color-muted);
-		font-size: var(--font-size-eyebrow);
-		margin-block-start: var(--space-2);
-	}
-
-	.status {
-		border-block-start: var(--border-width-s) solid var(--color-divider);
-		color: var(--color-muted);
-		margin: var(--space-6) 0 0;
-		padding-block-start: var(--space-4);
 	}
 }

@@ -1,99 +1,10 @@
-<div class="page u-content-container">
-	<header class="page-header">
-		<h1>Component kitchen</h1>
-		<p>Small, working examples of the library's public components.</p>
-		<label class="checkbox-label theme-toggle">
+﻿<div class="page u-content-container">
+	<header class="kitchen-header">
+		<!-- TODO: Replace the native checkbox with the AurorasUI checkbox when available. -->
+		<label>
 			<input #themeToggle type="checkbox" [checked]="darkMode()" (change)="setDarkMode(themeToggle.checked)" />
 			Dark mode
 		</label>
 	</header>
-
-	<section class="demo-panel" aria-labelledby="button-heading">
-		<div class="demo-copy">
-			<h2 id="button-heading">Button</h2>
-			<p>Native actions and links, shared variants and tones, named sizes, and consumer-provided icon templates.</p>
-		</div>
-
-		<ng-template #arrowIcon>
-			<svg lucideArrowRight class="button-icon"></svg>
-		</ng-template>
-		<ng-template #saveIcon>
-			<svg lucideSave class="button-icon"></svg>
-		</ng-template>
-
-		<ng-template #richLabel>
-			<span>Save changes to <strong>notification preferences</strong></span>
-		</ng-template>
-
-		<div class="demo-content">
-			<div class="button-examples">
-				<div class="button-row" role="group" aria-label="Button size, variant, and tone examples">
-					<au-button [size]="sizes.Small" variant="solid" [tone]="tones.Primary">Small solid</au-button>
-					<au-button size="m" variant="outlined" tone="accent">Medium outlined</au-button>
-					<au-button size="l" variant="text" tone="primary">Large text</au-button>
-					<au-button
-						[labelTemplate]="richLabel"
-						[leadingIconTemplate]="saveIcon"
-						[trailingIconTemplate]="arrowIcon"
-						(click)="onActionClick()"
-					/>
-					<au-button as="a" href="kitchen#button-heading" variant="text" tone="accent">
-						Jump to button examples
-					</au-button>
-					<au-button as="a" [route]="['/kitchen']" variant="text" [unavailable]="kitchenLinkUnavailable">
-						Open the kitchen route
-					</au-button>
-					<au-button variant="outlined" [aria-pressed]="kitchenLinkUnavailable"
-						(click)="kitchenLinkUnavailable = !kitchenLinkUnavailable">
-						Block the kitchen link
-					</au-button>
-					<au-button as="a" href="/settings" variant="outlined" tone="accent" unavailable aria-describedby="link-reason">
-						Settings unavailable
-					</au-button>
-				</div>
-				<p id="link-reason" class="link-reason">Settings are unavailable in this demo.</p>
-			</div>
-			<form class="submit-example" aria-labelledby="submit-heading" (submit)="onSubmit($event)">
-				<h3 id="submit-heading">Form submission</h3>
-				<label for="demo-input">Form field (press Enter to try form submission)</label>
-				<input id="demo-input" name="demoInput" type="text" />
-
-				<div class="submit-row">
-					<div class="submit-control">
-						<au-button
-							type="submit"
-							[class.save-pending]="saving()"
-							[unavailable]="submitUnavailable"
-							[aria-describedby]="submitPrerequisiteMissing ? 'submit-reason' : null"
-							[labelTemplate]="submitLabel"
-							aria-label="Save changes"
-						/>
-					</div>
-				<label class="checkbox-label">
-						<input
-							type="checkbox"
-							[checked]="submitPrerequisiteMissing"
-							(change)="onAvailabilityChange($event)"
-						/>
-						Simulate a form prerequisite that is not ready
-					</label>
-				</div>
-
-				@if (submitPrerequisiteMissing) {
-					<p id="submit-reason" class="submit-reason">Complete the form prerequisite before submitting.</p>
-				}
-			</form>
-		</div>
-
-		<ng-template #submitLabel>
-			<span class="save-label">
-				<span [class.save-label-hidden]="saving()">Save changes</span>
-				@if (saving()) {
-					<span class="save-spinner" aria-hidden="true"></span>
-				}
-			</span>
-		</ng-template>
-
-		<p class="status" role="status">{{ status() }}</p>
-	</section>
+	<router-outlet />
 </div>

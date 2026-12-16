@@ -8,5 +8,17 @@ export const routes: Routes = [
 		title: "Component kitchen | AurorasUI",
 		data: { appShell: { sectionId: "kitchen" } satisfies AppShellRouteData },
 		loadComponent: () => import("./kitchen/kitchen").then(({ KitchenPage }) => KitchenPage),
+		children: [
+			{
+				path: "",
+				pathMatch: "full",
+				loadComponent: () => import("./kitchen/kitchen").then(({ KitchenIndexPage }) => KitchenIndexPage),
+			},
+			{
+				path: "buttons",
+				title: "Buttons | AurorasUI kitchen",
+				loadComponent: () => import("./kitchen/kitchen-buttons").then(({ KitchenButtonsPage }) => KitchenButtonsPage),
+			},
+		],
 	},
 ];

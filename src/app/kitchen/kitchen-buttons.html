@@ -1,0 +1,150 @@
+﻿<header class="page-header">
+	<a routerLink="/kitchen">Component kitchen</a>
+	<h1>Buttons</h1>
+</header>
+
+<div class="playground">
+	<section class="preview panel" aria-labelledby="preview-title">
+		<h2 id="preview-title">Preview</h2>
+		<form class="stage" (submit)="submit($event)">
+			@if (mode === "submit") {
+				<label class="text-field">
+					Form field (press Enter to submit)
+					<input type="text" name="demoField" #formField [value]="formValue" (input)="formValue = formField.value" />
+				</label>
+			}
+
+			<!-- TODO: Replace the native title with the AurorasUI tooltip when available. -->
+			<div class="preview-control" [class.narrow]="config.narrow" [attr.title]="previewHint">
+				<au-button
+					[as]="mode === 'link' ? 'a' : 'button'"
+					[type]="mode === 'submit' ? 'submit' : 'button'"
+					[size]="config.size"
+					[variant]="config.variant"
+					[tone]="config.tone"
+					[href]="mode === 'link' && config.destination === 'href' ? 'kitchen/buttons#button-controls' : null"
+					[route]="mode === 'link' && config.destination === 'route' ? '/kitchen' : null"
+					[unavailable]="unavailable"
+					[aria-label]="pending ? previewLabel : null"
+					[labelTemplate]="labelContent"
+					[leadingIconTemplate]="config.leadingIcon ? leadingIcon : null"
+					[trailingIconTemplate]="config.trailingIcon ? trailingIcon : null"
+					[class.in-progress]="pending"
+					(click)="activate()"
+				/>
+			</div>
+		</form>
+
+		<p class="status" role="status">{{ status() }}</p>
+	</section>
+
+	<section class="controls panel" aria-labelledby="button-controls">
+		<!-- TODO: Replace native checkboxes and radios with AurorasUI components when available. -->
+		<div class="controls-header">
+			<h2 id="button-controls">Controls</h2>
+			<button class="reset-button" type="button" (click)="reset()">Reset</button>
+		</div>
+
+		<div class="controls-group">
+			<h3>Appearance</h3>
+			<fieldset>
+				<legend>Size</legend>
+				<div class="choices">
+					@for (size of sizes; track size.value) {
+						<label>
+							<input type="radio" name="size" [checked]="config.size === size.value" (change)="config.size = size.value" />
+							{{ size.label }}
+						</label>
+					}
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>Variant</legend>
+				<div class="choices capitalize">
+					@for (variant of variants; track variant) {
+						<label>
+							<input type="radio" name="variant" [checked]="config.variant === variant" (change)="config.variant = variant" />
+							{{ variant }}
+						</label>
+					}
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>Tone</legend>
+				<div class="choices capitalize">
+					@for (tone of tones; track tone) {
+						<label>
+							<input type="radio" name="tone" [checked]="config.tone === tone" (change)="config.tone = tone" />
+							{{ tone }}
+						</label>
+					}
+				</div>
+			</fieldset>
+		</div>
+
+		<div class="controls-group">
+			<h3>Content</h3>
+			<label class="text-field">
+				Label
+				<input type="text" #labelInput [value]="config.label" (input)="config.label = labelInput.value" />
+			</label>
+			<div class="choices">
+				<label><input type="checkbox" #leadingIconToggle [checked]="config.leadingIcon" (change)="config.leadingIcon = leadingIconToggle.checked" /> Leading icon</label>
+				<label><input type="checkbox" #trailingIconToggle [checked]="config.trailingIcon" (change)="config.trailingIcon = trailingIconToggle.checked" /> Trailing icon</label>
+			</div>
+			<div class="choices">
+				<label><input type="checkbox" #narrowToggle [checked]="config.narrow" (change)="config.narrow = narrowToggle.checked" /> Narrow preview</label>
+			</div>
+		</div>
+
+		<div class="controls-group">
+			<h3>Behavior</h3>
+			<fieldset>
+				<legend>Mode</legend>
+				<div class="choices">
+					@for (option of modes; track option.value) {
+						<label>
+							<input
+								type="radio"
+								name="mode"
+								[checked]="mode === option.value" (change)="setMode(option.value)"
+							/>
+							{{ option.label }}
+						</label>
+					}
+				</div>
+			</fieldset>
+			<div class="choices">
+				<label><input type="checkbox" #disabledToggle [checked]="config.disabled" (change)="config.disabled = disabledToggle.checked" /> Disabled</label>
+				<label><input type="checkbox" #progressToggle [checked]="config.showProgress" (change)="setProgress(progressToggle.checked)" /> In progress</label>
+			</div>
+			@if (mode === "link") {
+				<fieldset>
+					<legend>Destination</legend>
+					<div class="choices">
+						<label><input type="radio" name="destination" [checked]="config.destination === 'route'" (change)="config.destination = 'route'" /> Kitchen index (route)</label>
+						<label><input type="radio" name="destination" [checked]="config.destination === 'href'" (change)="config.destination = 'href'" /> Jump to controls (href)</label>
+					</div>
+				</fieldset>
+			}
+			@if (mode === "submit") {
+				<div class="choices">
+					<label><input type="checkbox" #prerequisiteMissingToggle [checked]="config.prerequisiteMissing" (change)="config.prerequisiteMissing = prerequisiteMissingToggle.checked" /> Form prerequisite missing</label>
+				</div>
+			}
+		</div>
+	</section>
+</div>
+
+<ng-template #labelContent>
+	<span [class.pending-content]="pending">{{ previewLabel }}</span>
+	@if (pending) {
+		<svg lucideLoaderCircle class="progress-spinner" aria-hidden="true"></svg>
+	}
+</ng-template>
+<ng-template #leadingIcon>
+	<svg lucideSave class="button-icon" [class.pending-content]="pending" aria-hidden="true"></svg>
+</ng-template>
+<ng-template #trailingIcon>
+	<svg lucideArrowRight class="button-icon" [class.pending-content]="pending" aria-hidden="true"></svg>
+</ng-template>

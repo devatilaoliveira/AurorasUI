@@ -12,4 +12,5 @@ export enum Size {
 export enum Tone {
 	Primary = "primary",
 	Accent = "accent",
+	Warning = "warning",
 }

@@ -41,7 +41,7 @@ test("the desktop drawer opens over the Kitchen without moving the page", async 
 test("the narrow drawer traps focus, preserves scroll, and dismisses from Escape, backdrop and the current link", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 640 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.goto("/kitchen");
+	await page.goto("/kitchen/buttons");
 	const trigger = page.getByRole("button", { name: "Show navigation" });
 	const drawer = page.getByRole("dialog", { name: "Navigation" });
 	const close = drawer.getByRole("button", { name: "Hide navigation" });

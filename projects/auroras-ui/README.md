@@ -17,9 +17,11 @@ npm install auroras-ui
 | Global theme | `Theme.Light` (`light`, default), `Theme.Dark` (`dark`) |
 | Size | `Size.Small` (`s`), `Size.Medium` (`m`), `Size.Large` (`l`) |
 | Variant | `solid`, `outlined`, `text` |
-| Tone | `Tone.Primary` (`primary`), `Tone.Accent` (`accent`) |
+| Tone | `Tone.Primary` (`primary`), `Tone.Accent` (`accent`), `Tone.Warning` (`warning`) |
 
 Action buttons and button-styled links support every listed variant and tone pairing in both themes. The package exports the shared enums `Theme`, `Size`, and `Tone` and the button-specific `ButtonVariant`. Each size maps to a control-specific minimum height, font size, padding, gap, radius, and icon slot. Angular templates also accept the enum's string values as attributes, such as `size="m"` and `tone="primary"`.
+
+Use `tone="warning"` for destructive actions with a specific label such as **Delete account**. The starter palette uses RedSun's red (`#8b0000`) as the solid fill in both themes and lightens the dark-theme foreground and border for readability.
 
 Replace earlier `AuroraButtonSize` and `AuroraButtonTone` imports with `Size` and `Tone`.
 
@@ -35,6 +37,8 @@ Set `data-theme="light"` or `data-theme="dark"` on the document's `<html>` eleme
 | --- | --- |
 | Primary colors | `--color-primary`, `--color-on-primary`, `--color-primary-hover`, `--color-primary-active`, `--color-primary-subtle`, `--color-primary-subtle-active` |
 | Accent colors | `--color-accent`, `--color-on-accent`, `--color-accent-hover`, `--color-accent-active`, `--color-accent-subtle`, `--color-accent-subtle-active` |
+| Warning colors | `--color-warning`, `--color-on-warning`, `--color-warning-foreground`, `--color-warning-hover`, `--color-warning-active`, `--color-warning-subtle`, `--color-warning-subtle-active` |
+| Unavailable appearance | `--color-muted`, `--color-control-border`, `--color-unavailable-surface` |
 | Focus | `--color-focus` |
 | Spacing | `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6` |
 | Radii and borders | `--radius-s`, `--radius-m`, `--radius-l`, `--border-width-s`, `--border-width-l` |
@@ -89,7 +93,7 @@ onSubmit(event: SubmitEvent): void {
 }
 ```
 
-Use `aria-describedby` to associate an unavailable control with nearby text explaining how to proceed. If migrating an earlier `[disabled]` binding, use `[unavailable]` and add a submit guard where applicable.
+Unavailable controls use muted neutral colors. Solid controls keep a fill, outlined controls keep a border, and text controls use muted text. If migrating an earlier `[disabled]` binding, use `[unavailable]` and add a submit guard where applicable.
 
 ### Pending actions
 

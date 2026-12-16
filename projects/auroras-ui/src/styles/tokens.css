@@ -36,6 +36,9 @@
 	--color-on-primary: #fff;
 	--color-accent: #6d28d9;
 	--color-on-accent: #fff;
+	--color-warning: #8b0000;
+	--color-on-warning: #fff;
+	--color-warning-foreground: var(--color-warning);
 	--color-foreground: #172033;
 	--color-muted: #586174;
 	--color-canvas: #fff;
@@ -46,6 +49,7 @@
 	--color-backdrop: color-mix(in srgb, var(--color-foreground) 50%, transparent);
 	--color-focus: var(--color-primary);
 	--color-control-border: color-mix(in srgb, var(--color-muted) 80%, var(--color-border));
+	--color-unavailable-surface: color-mix(in srgb, var(--color-surface) 86%, var(--color-muted));
 
 	/* Interaction colors derive from the active semantic color roles. */
 	--color-primary-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-foreground));
@@ -56,6 +60,10 @@
 	--color-accent-active: color-mix(in srgb, var(--color-accent) 80%, var(--color-foreground));
 	--color-accent-subtle: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
 	--color-accent-subtle-active: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface));
+	--color-warning-hover: color-mix(in srgb, var(--color-warning) 88%, #000);
+	--color-warning-active: color-mix(in srgb, var(--color-warning) 80%, #000);
+	--color-warning-subtle: color-mix(in srgb, var(--color-warning-foreground) 7%, var(--color-surface));
+	--color-warning-subtle-active: color-mix(in srgb, var(--color-warning-foreground) 12%, var(--color-surface));
 
 		color-scheme: light;
 	}
@@ -65,6 +73,7 @@
 		--color-on-primary: var(--color-canvas);
 		--color-accent: #ac93e6;
 		--color-on-accent: var(--color-canvas);
+		--color-warning-foreground: color-mix(in srgb, var(--color-warning) 38%, var(--color-on-warning));
 		--color-foreground: #fff;
 		--color-muted: #9e9da3;
 		--color-canvas: #000;

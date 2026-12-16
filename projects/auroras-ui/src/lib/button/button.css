@@ -14,6 +14,8 @@
 		--_au-control-active: var(--color-primary-active);
 		--_au-control-subtle: var(--color-primary-subtle);
 		--_au-control-subtle-active: var(--color-primary-subtle-active);
+		--_au-control-solid-fill: var(--_au-control-tone);
+		--_au-control-solid-border: var(--_au-control-solid-fill);
 
 		align-items: center;
 		appearance: none;
@@ -30,12 +32,14 @@
 		min-inline-size: 0;
 		text-align: var(--button-text-align, center);
 		text-decoration: none;
-		transition:
-			background-color var(--motion-duration-fast) var(--motion-easing-standard),
-			border-color var(--motion-duration-fast) var(--motion-easing-standard),
-			color var(--motion-duration-fast) var(--motion-easing-standard);
 		white-space: normal;
 		inline-size: 100%;
+	}
+
+	.au-button-control:not([aria-disabled="true"]):hover {
+		transition:
+			background-color var(--motion-duration-fast) var(--motion-easing-standard),
+			border-color var(--motion-duration-fast) var(--motion-easing-standard);
 	}
 
 	.au-button-control--tone-accent {
@@ -47,20 +51,29 @@
 		--_au-control-subtle-active: var(--color-accent-subtle-active);
 	}
 
+	.au-button-control--tone-warning {
+		--_au-control-tone: var(--color-warning-foreground);
+		--_au-control-on-tone: var(--color-on-warning);
+		--_au-control-hover: var(--color-warning-hover);
+		--_au-control-active: var(--color-warning-active);
+		--_au-control-subtle: var(--color-warning-subtle);
+		--_au-control-subtle-active: var(--color-warning-subtle-active);
+		--_au-control-solid-fill: var(--color-warning);
+		--_au-control-solid-border: var(--color-warning-foreground);
+	}
+
 	.au-button-control--variant-solid {
-		background-color: var(--_au-control-tone);
-		border-color: var(--_au-control-tone);
+		background-color: var(--_au-control-solid-fill);
+		border-color: var(--_au-control-solid-border);
 		color: var(--_au-control-on-tone);
 	}
 
 	.au-button-control--variant-solid:not([aria-disabled="true"]):hover {
-		background-color: var(--_au-control-hover);
-		border-color: var(--_au-control-hover);
+		--_au-control-solid-fill: var(--_au-control-hover);
 	}
 
 	.au-button-control--variant-solid:not([aria-disabled="true"]):active {
-		background-color: var(--_au-control-active);
-		border-color: var(--_au-control-active);
+		--_au-control-solid-fill: var(--_au-control-active);
 	}
 
 	.au-button-control--variant-outlined {
@@ -135,11 +148,20 @@
 	}
 
 	.au-button-control[aria-disabled="true"] {
+		--_au-control-tone: var(--color-muted);
+		--_au-control-on-tone: var(--color-muted);
+		--_au-control-solid-fill: var(--color-unavailable-surface);
+		--_au-control-solid-border: var(--color-control-border);
+
 		cursor: var(--button-unavailable-cursor, not-allowed);
 	}
 
+	.au-button-control--variant-outlined[aria-disabled="true"] {
+		border-color: var(--color-control-border);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.au-button-control {
+		.au-button-control:not([aria-disabled="true"]):hover {
 			transition: none;
 		}
 	}
