@@ -36,6 +36,24 @@ test("the desktop drawer opens over the Kitchen without moving the page", async 
 
 	await main.getByRole("checkbox", { name: "Dark mode" }).check();
 	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+	const bar = page.getByRole("banner");
+	await expect(bar).toHaveCSS("background-color", "rgb(0, 0, 0)");
+	await expect(bar).toHaveCSS("border-bottom-width", "1px");
+	await expect(bar).toHaveCSS("border-bottom-color", "rgb(58, 56, 63)");
+	await expect(trigger).toHaveCSS("color", "rgb(255, 255, 255)");
+
+	await trigger.click();
+	await page.mouse.move(900, 400);
+	await expect(drawer).toHaveCSS("background-color", "rgb(0, 0, 0)");
+	await expect(drawer).toHaveCSS("border-right-width", "1px");
+	await expect(drawer).toHaveCSS("border-right-color", "rgb(58, 56, 63)");
+	await expect(close).toHaveCSS("color", "rgb(255, 255, 255)");
+	await expect(close).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+	await expect(link).toHaveCSS("color", "rgb(255, 255, 255)");
+	const currentRow = drawer.getByRole("listitem").filter({
+		has: page.getByRole("link", { name: "Component kitchen" }),
+	});
+	await expect(currentRow).toHaveCSS("background-color", "rgb(42, 41, 47)");
 });
 
 test("the narrow drawer traps focus, preserves scroll, and dismisses from Escape, backdrop and the current link", async ({ page }) => {

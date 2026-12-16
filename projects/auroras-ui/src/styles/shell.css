@@ -3,6 +3,22 @@
 		--layout-topbar-min-height: 3.5rem;
 		--layout-sidebar-expanded-width: 17.5rem;
 		--motion-duration-standard: 180ms;
+		--color-shell-surface: var(--color-surface);
+		--color-shell-border: var(--color-border);
+		--color-shell-control: var(--color-primary);
+		--color-shell-control-hover: var(--color-primary-subtle);
+		--color-shell-control-active: var(--color-primary-subtle-active);
+		--color-shell-focus: var(--color-focus);
+		--color-shell-selected: var(--color-primary-subtle);
+	}
+
+	:root[data-theme="dark"] {
+		--color-shell-surface: var(--color-canvas);
+		--color-shell-control: var(--color-foreground);
+		--color-shell-control-hover: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+		--color-shell-control-active: color-mix(in srgb, var(--color-foreground) 16%, transparent);
+		--color-shell-focus: var(--color-foreground);
+		--color-shell-selected: var(--color-surface);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

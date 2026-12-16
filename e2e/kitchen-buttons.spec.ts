@@ -3,14 +3,14 @@
 test("configures one button and resets the preview on a narrow screen", async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 640 });
 	await page.goto("/kitchen");
-	await page.getByRole("checkbox", { name: "Dark mode" }).check();
+	await expect(page.getByRole("checkbox", { name: "Dark mode" })).toBeChecked();
 	await page.getByRole("link", { name: "Buttons" }).click();
 	await expect(page).toHaveURL(/\/kitchen\/buttons$/);
 	await expect(page.getByRole("checkbox", { name: "Dark mode" })).toBeChecked();
 	const preview = page.getByRole("region", { name: "Preview" });
 	const button = preview.getByRole("button");
 	const label = "Save changes to notification preferences";
-	const initialHeight = await button.evaluate((element) => element.offsetHeight);
+	const initialHeight = await button.evaluate((element) => element.getBoundingClientRect().height);
 
 	await page.getByRole("radio", { name: "Large" }).check();
 	await page.getByRole("radio", { name: "Outlined" }).check();
@@ -24,9 +24,10 @@ test("configures one button and resets the preview on a narrow screen", async ({
 	await expect(button).toHaveAccessibleName(label);
 	await expect(button).toContainClass("au-button-control--variant-outlined au-button-control--tone-accent au-button-control--size-l");
 	await expect(button.locator("svg")).toHaveCount(2);
-	expect(await button.evaluate((element) => element.offsetHeight)).toBeGreaterThan(initialHeight);
+	expect(await button.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThan(initialHeight);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 	await page.getByRole("checkbox", { name: "Dark mode" }).uncheck();
+	await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 	await expect(button).toHaveAccessibleName(label);
 	await button.press("Space");
 	await expect(preview.getByRole("status")).toHaveText("Action activated 1 time(s).");
@@ -82,7 +83,10 @@ test("keeps the preview focused and blocks mouse and keyboard activation through
 	const button = preview.getByRole("button", { name: "Save changes" });
 	const disabled = page.getByRole("checkbox", { name: "Disabled", exact: true });
 	const progress = page.getByRole("checkbox", { name: "In progress" });
-	const dimensions = await button.evaluate((element) => [element.offsetWidth, element.offsetHeight]);
+	const dimensions = await button.evaluate((element) => {
+		const { width, height } = element.getBoundingClientRect();
+		return { width, height };
+	});
 	await button.focus();
 
 	// Toggle without transferring focus, as when availability changes elsewhere in the application.
@@ -100,7 +104,10 @@ test("keeps the preview focused and blocks mouse and keyboard activation through
 	await expect(button).toHaveAttribute("aria-disabled", "true");
 	await expect(button).toHaveCSS("cursor", "progress");
 	await expect(button.locator("svg[aria-hidden='true']")).toBeVisible();
-	expect(await button.evaluate((element) => [element.offsetWidth, element.offsetHeight])).toEqual(dimensions);
+	expect(await button.evaluate((element) => {
+		const { width, height } = element.getBoundingClientRect();
+		return { width, height };
+	})).toEqual(dimensions);
 	await button.press("Space");
 	await button.click({ force: true });
 	await expect(preview.getByRole("status")).toHaveText("In progress…");
@@ -151,6 +158,7 @@ test("switches directly between the enabled label, disabled colors and spinner i
 
 test("uses RedSun's destructive red for warning buttons in both themes", async ({ page }) => {
 	await page.goto("/kitchen/buttons");
+	await page.getByRole("checkbox", { name: "Dark mode" }).uncheck();
 	await page.getByRole("radio", { name: "Warning" }).check();
 	const button = page.getByRole("region", { name: "Preview" }).getByRole("button");
 	await expect(button).toHaveCSS("background-color", "rgb(139, 0, 0)");

@@ -33,10 +33,10 @@
 	.drawer {
 		--_au-drawer-start: -100%;
 
-		background-color: var(--color-surface);
+		background-color: var(--color-shell-surface);
 		block-size: 100dvh;
 		border: 0;
-		border-inline-end: var(--border-width-s) solid var(--color-border);
+		border-inline-end: var(--border-width-s) solid var(--color-shell-border);
 		box-sizing: border-box;
 		color: var(--color-foreground);
 		inline-size: min(var(--layout-sidebar-expanded-width), calc(100% - var(--space-4)));

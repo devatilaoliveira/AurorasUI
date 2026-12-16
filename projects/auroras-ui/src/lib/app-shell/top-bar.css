@@ -6,14 +6,18 @@
 	.top-bar,
 	.action-row {
 		align-items: center;
-		background-color: var(--color-surface);
-		border-block-end: var(--border-width-s) solid var(--color-border);
+		background-color: var(--color-shell-surface);
+		border-block-end: var(--border-width-s) solid var(--color-shell-border);
 		box-sizing: border-box;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2) var(--space-3);
 		padding: var(--space-1) var(--space-4);
 		--button-focus-offset: 0px;
+		--color-primary: var(--color-shell-control);
+		--color-primary-subtle: var(--color-shell-control-hover);
+		--color-primary-subtle-active: var(--color-shell-control-active);
+		--color-focus: var(--color-shell-focus);
 	}
 
 	.top-bar {

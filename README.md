@@ -10,7 +10,7 @@ AurorasUI uses [WCAG 2.2 Level A](https://www.w3.org/TR/WCAG22/#conformance-reqs
 
 ## UI foundations
 
-The [starter tokens](projects/auroras-ui/src/styles/tokens.css) supply the Kitchen's light and dark palettes and shared radius scale. The Kitchen starts in light mode. Use its **Dark mode** checkbox to preview the RedSun-inspired palette. [Layout utilities](src/styles/utilities.css) define the shared content width and default gutter.
+The [starter tokens](projects/auroras-ui/src/styles/tokens.css) supply the Kitchen's light and dark palettes and shared radius scale. The Kitchen starts in dark mode. Clear its **Dark mode** checkbox to preview the light palette. [Layout utilities](src/styles/utilities.css) define the shared content width and default gutter.
 
 The Kitchen defines its viewport breakpoints in [`_breakpoints.scss`](src/styles/_breakpoints.scss). It adopts RedSun's `xxs` through `xxl` scale in `rem`, so the thresholds follow the browser's default text size. [`responsiveness.scss`](src/styles/responsiveness.scss) adjusts the page gutters and expands the content width at `lg`, `xl`, and `xxl`. From the component index at `/kitchen`, open `/kitchen/buttons` to configure a live button. The preview and controls sit side by side when space allows and stack on narrower layouts.
 

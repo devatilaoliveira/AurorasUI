@@ -17,6 +17,10 @@
 		--button-inline-padding: var(--space-2);
 		--button-justify-content: flex-start;
 		--button-text-align: start;
+		--color-primary: var(--color-shell-control);
+		--color-primary-subtle: var(--color-shell-control-hover);
+		--color-primary-subtle-active: var(--color-shell-control-active);
+		--color-focus: var(--color-shell-focus);
 	}
 
 	.sidebar-toggle,
@@ -71,8 +75,8 @@
 	}
 
 	.sidebar-item.selected {
-		background-color: var(--color-primary-subtle);
-		border-inline-start-color: var(--color-primary);
+		background-color: var(--color-shell-selected);
+		border-inline-start-color: var(--color-shell-control);
 	}
 
 	.sidebar svg {

@@ -219,10 +219,13 @@ If you provide replacement foundation styles, keep the button tokens and supply 
 | --- | --- |
 | Shell dimensions | `--layout-topbar-min-height`, `--layout-sidebar-expanded-width` |
 | Surfaces and borders | `--color-canvas`, `--color-surface`, `--color-foreground`, `--color-muted`, `--color-border`, `--color-divider`, `--color-backdrop`, `--color-control-border`, `--shadow-s` |
+| Navigation palette | `--color-shell-surface`, `--color-shell-border`, `--color-shell-control`, `--color-shell-control-hover`, `--color-shell-control-active`, `--color-shell-focus`, `--color-shell-selected` |
 | Stacking order | `--layer-sticky`, `--layer-dropdown` |
 | Motion | `--motion-duration-standard` |
 
 Use the optional `--app-shell-brand-font` custom property to set a wordmark font. The bar inherits the application font by default. [CoreDoctrines navigation outline](../../../CoreDoctrines/frontend/navigation-outline.md)
+
+The starter dark theme uses black navigation surfaces, white controls, dark gray edge dividers, and a gray fill for the active sidebar row. These colors are scoped to the shell so page-level buttons can use the regular tones.
 
 ## Example application
 
