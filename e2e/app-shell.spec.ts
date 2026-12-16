@@ -1,36 +1,38 @@
 import { expect, test } from "@playwright/test";
 
-test("the Kitchen root shell keeps inline navigation and page content keyboard accessible", async ({ page }) => {
+test("the desktop drawer opens over the Kitchen without moving the page", async ({ page }) => {
 	await page.setViewportSize({ width: 1200, height: 800 });
+	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	await expect(page).toHaveURL(/\/kitchen$/);
-	const main = page.getByRole("main");
-	const sidebar = page.getByRole("navigation", { name: "Main navigation" });
-	const link = sidebar.getByRole("link", { name: "Component kitchen" });
-	const tooltip = page.locator("[popover]");
+	const main = page.locator("main");
+	const heading = main.locator("h1");
+	const trigger = page.getByRole("button", { name: "Show navigation" });
+	const drawer = page.getByRole("dialog", { name: "Navigation" });
+	const link = drawer.getByRole("link", { name: "Component kitchen" });
 	await expect(main).toHaveCount(1);
-	await expect(link).toHaveAttribute("aria-current", "page");
-	await expect(link).toHaveText("");
+	await expect(drawer).toBeHidden();
+	await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
 	await page.keyboard.press("Tab");
 	await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
 	await page.keyboard.press("Enter");
 	await expect(main).toBeFocused();
 
-	await link.hover();
-	await expect(tooltip).toBeVisible();
-	await expect(tooltip).toHaveText("Component kitchen");
-	await page.keyboard.press("Escape");
-	await expect(tooltip).toBeHidden();
-
-	const originalLink = await link.elementHandle();
-	await sidebar.getByRole("button", { name: "Expand sidebar" }).click();
+	const mainBefore = await main.boundingBox();
+	const headingBefore = await heading.boundingBox();
+	await trigger.click();
+	const close = drawer.getByRole("button", { name: "Hide navigation" });
+	await expect(close).toBeFocused();
+	await expect(link).toHaveAttribute("aria-current", "page");
 	await expect(link).toHaveText("Component kitchen");
-	expect(await link.evaluate((element, original) => element === original, originalLink)).toBe(true);
-	await page.getByRole("button", { name: "Hide navigation" }).click();
-	await expect(sidebar).toBeHidden();
-	await page.getByRole("button", { name: "Show navigation" }).click();
-	await expect(link).toHaveText("Component kitchen");
+	expect(await main.boundingBox()).toEqual(mainBefore);
+	expect(await heading.boundingBox()).toEqual(headingBefore);
+	await close.click();
+	await expect(drawer).toBeHidden();
+	await expect(trigger).toBeFocused();
+	expect(await main.boundingBox()).toEqual(mainBefore);
+	expect(await heading.boundingBox()).toEqual(headingBefore);
 
 	await main.getByRole("checkbox", { name: "Dark mode" }).check();
 	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -75,8 +77,11 @@ test("the narrow drawer traps focus, preserves scroll, and dismisses from Escape
 
 	await trigger.click();
 	await page.setViewportSize({ width: 1200, height: 800 });
+	await expect(drawer).toBeVisible();
+	await expect(close).toBeFocused();
+	await page.keyboard.press("Escape");
 	await expect(drawer).toBeHidden();
-	await expect(page.getByRole("button", { name: "Hide navigation" })).toBeFocused();
+	await expect(trigger).toBeFocused();
 	await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe("");
 });
 

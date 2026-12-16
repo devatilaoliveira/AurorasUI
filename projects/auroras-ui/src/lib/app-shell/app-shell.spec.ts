@@ -74,7 +74,6 @@ describe("AppShell", () => {
 	let root: HTMLElement;
 
 	beforeEach(async () => {
-		vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
 		vi.stubGlobal("ResizeObserver", class {
 			observe(): void { /* jsdom does not measure rendered layout. */ }
 			disconnect(): void { /* There is no observer to disconnect. */ }

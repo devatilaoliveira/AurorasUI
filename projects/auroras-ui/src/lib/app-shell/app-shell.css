@@ -24,49 +24,21 @@
 		clip-path: inset(50%);
 	}
 
-	.shell-body {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.shell-body.with-sidebar {
-		grid-template-columns: var(--layout-sidebar-expanded-width) minmax(0, 1fr);
-	}
-
-	.shell-body.with-sidebar.compact {
-		grid-template-columns: var(--layout-sidebar-compact-width) minmax(0, 1fr);
-	}
-
 	main {
 		min-block-size: calc(100dvh - var(--_au-sticky-offset));
 		min-inline-size: 0;
 		scroll-margin-block-start: var(--_au-sticky-offset);
 	}
 
-	.inline-sidebar,
 	.drawer {
+		--_au-drawer-start: -100%;
+
 		background-color: var(--color-surface);
+		block-size: 100dvh;
 		border: 0;
 		border-inline-end: var(--border-width-s) solid var(--color-border);
 		box-sizing: border-box;
 		color: var(--color-foreground);
-	}
-
-	.inline-sidebar {
-		block-size: calc(100dvh - var(--_au-sticky-offset));
-		inset-block-start: var(--_au-sticky-offset);
-		position: sticky;
-		z-index: var(--layer-base);
-	}
-
-	.inline-sidebar[hidden] {
-		display: none;
-	}
-
-	.drawer {
-		--_au-drawer-start: -100%;
-
-		block-size: 100dvh;
 		inline-size: min(var(--layout-sidebar-expanded-width), calc(100% - var(--space-4)));
 		inset-block-start: 0;
 		inset-inline: 0 auto;

@@ -1,4 +1,4 @@
-import { isPlatformBrowser, Location, NgTemplateOutlet, PlatformLocation, ViewportScroller } from "@angular/common";
+import { isPlatformBrowser, Location, PlatformLocation, ViewportScroller } from "@angular/common";
 import {
 	afterEveryRender, afterNextRender, Component, computed, DestroyRef, DOCUMENT,
 	ElementRef, inject, input, linkedSignal, output, PLATFORM_ID, signal, viewChild,
@@ -12,13 +12,11 @@ import { ShellHistory } from "./shell-history";
 import { SidebarComponent } from "./sidebar";
 import { TopBarComponent } from "./top-bar";
 
-const wideQuery = "(min-width: 64rem)";
 const emptyCapabilities: ReadonlySet<string> = new Set();
-type VisibleSidebar = "compact" | "expanded";
 
 @Component({
 	selector: "au-app-shell",
-	imports: [NgTemplateOutlet, SidebarComponent, TopBarComponent],
+	imports: [SidebarComponent, TopBarComponent],
 	templateUrl: "./app-shell.html",
 	styleUrl: "./app-shell.css",
 	host: {
@@ -51,23 +49,19 @@ export class AppShellComponent {
 	private readonly route = signal(this.readRoute());
 	private readonly topBar = viewChild.required(TopBarComponent);
 	private readonly main = viewChild.required<ElementRef<HTMLElement>>("main");
-	private readonly drawer = viewChild<ElementRef<HTMLDialogElement>>("drawer");
-	private lastVisibleWide: VisibleSidebar = "compact";
+	private readonly drawer = viewChild.required<ElementRef<HTMLDialogElement>>("drawer");
 	private lastBarFocus?: HTMLElement;
 	private drawerOpener?: HTMLElement;
 	private backTimer?: ReturnType<typeof setTimeout>;
 	private releaseScroll?: (restorePosition: boolean) => void;
-	private focusAfterRender?: "page" | "visible-page" | "navigation";
+	private focusAfterRender?: "page" | "visible-page";
 	private pointerStartedOnBackdrop = false;
 
-	protected readonly wide = signal(false);
-	protected readonly wideState = signal<VisibleSidebar | "hidden">("compact");
 	protected readonly modalOpen = signal(false);
 	protected readonly chromeHeight = signal<number | null>(null);
 	private readonly actionsHeight = signal(0);
 	protected readonly navId = computed(() => `${this.idPrefix()}-navigation`);
 	protected readonly mainId = computed(() => `${this.idPrefix()}-main`);
-	protected readonly navigationOpen = computed(() => this.wide() ? this.wideState() !== "hidden" : this.modalOpen());
 	protected readonly actionBar = computed(() => this.route().data.actionBar ?? "standard");
 	protected readonly stickyActionsHeight = computed(() => this.actionBar() === "sticky" ? this.actionsHeight() : 0);
 	protected readonly sectionId = computed(() => this.route().data.sectionId);
@@ -142,29 +136,15 @@ export class AppShellComponent {
 	}
 
 	protected requestNavigation(): void {
-		if (this.wide()) {
-			if (this.wideState() === "hidden") {
-				this.wideState.set(this.lastVisibleWide);
-			} else {
-				this.wideState.set("hidden");
-				if (this.lastBarFocus?.closest("au-sidebar")) {
-					this.navigationTrigger()?.focus();
-				}
-			}
-		} else if (this.modalOpen()) {
+		if (this.modalOpen()) {
 			this.closeDrawer("dismiss");
 		} else {
 			this.openDrawer();
 		}
 	}
 
-	protected requestSidebar(): void {
-		if (this.wide()) {
-			this.lastVisibleWide = this.wideState() === "compact" ? "expanded" : "compact";
-			this.wideState.set(this.lastVisibleWide);
-		} else {
-			this.closeDrawer("dismiss");
-		}
+	protected dismissDrawer(): void {
+		this.closeDrawer("dismiss");
 	}
 
 	protected activateItem(item: AppShellItem): void {
@@ -224,11 +204,11 @@ export class AppShellComponent {
 	}
 
 	protected onDialogPointerDown(event: PointerEvent): void {
-		this.pointerStartedOnBackdrop = event.target === this.drawer()?.nativeElement;
+		this.pointerStartedOnBackdrop = event.target === this.drawer().nativeElement;
 	}
 
 	protected onDialogPointerUp(event: PointerEvent): void {
-		if (this.pointerStartedOnBackdrop && event.target === this.drawer()?.nativeElement) {
+		if (this.pointerStartedOnBackdrop && event.target === this.drawer().nativeElement) {
 			this.closeDrawer("dismiss");
 		}
 		this.pointerStartedOnBackdrop = false;
@@ -238,7 +218,7 @@ export class AppShellComponent {
 		if (!this.modalOpen() || event.key !== "Tab") {
 			return;
 		}
-		const controls = Array.from(this.drawer()?.nativeElement.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']") ?? [])
+		const controls = Array.from(this.drawer().nativeElement.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']"))
 			.filter((control) => control.tabIndex >= 0 && !control.matches(":disabled") && control.getClientRects().length > 0);
 		const first = controls[0];
 		const last = controls.at(-1);
@@ -290,8 +270,8 @@ export class AppShellComponent {
 	}
 
 	private openDrawer(): void {
-		const dialog = this.drawer()?.nativeElement;
-		if (!dialog || dialog.open || !this.window) {
+		const dialog = this.drawer().nativeElement;
+		if (dialog.open || !this.window) {
 			return;
 		}
 		this.drawerOpener = this.navigationTrigger() ?? undefined;
@@ -301,8 +281,8 @@ export class AppShellComponent {
 		dialog.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
 	}
 
-	private closeDrawer(reason: "dismiss" | "navigation" | "resize"): void {
-		this.drawer()?.nativeElement.close();
+	private closeDrawer(reason: "dismiss" | "navigation"): void {
+		this.drawer().nativeElement.close();
 		this.modalOpen.set(false);
 		this.pointerStartedOnBackdrop = false;
 		this.releaseScroll?.(reason !== "navigation");
@@ -339,19 +319,6 @@ export class AppShellComponent {
 		if (!this.window) {
 			return;
 		}
-		const media = this.window.matchMedia(wideQuery);
-		this.wide.set(media.matches);
-		const onResize = (event: MediaQueryListEvent): void => {
-			const restore = this.modalOpen() || this.lastBarFocus?.closest("au-sidebar");
-			if (this.modalOpen()) {
-				this.closeDrawer("resize");
-			}
-			this.wide.set(event.matches);
-			if (restore && !this.focusAfterRender) {
-				this.focusAfterRender = "navigation";
-			}
-		};
-		media.addEventListener("change", onResize);
 		const header = this.topBar().header().nativeElement;
 		const actions = this.topBar().actionRow().nativeElement;
 		const measure = (): void => {
@@ -362,16 +329,13 @@ export class AppShellComponent {
 		observer.observe(header);
 		observer.observe(actions);
 		measure();
-		this.destroyRef.onDestroy(() => {
-			observer.disconnect();
-			media.removeEventListener("change", onResize);
-		});
+		this.destroyRef.onDestroy(() => observer.disconnect());
 	}
 
 	private restoreFocus(): void {
 		const next = this.focusAfterRender;
 		this.focusAfterRender = undefined;
-		if (next === "page" || next === "visible-page") {
+		if (next) {
 			const main = this.main().nativeElement;
 			const heading = Array.from(main.querySelectorAll<HTMLElement>("h1")).find((candidate) =>
 				candidate.getClientRects().length > 0 && !candidate.closest("[hidden], [inert], [aria-hidden='true']"),
@@ -395,8 +359,8 @@ export class AppShellComponent {
 		}
 
 		const lostBarFocus = this.lastBarFocus && (!this.lastBarFocus.isConnected || this.lastBarFocus.getClientRects().length === 0);
-		if (next === "navigation" || lostBarFocus) {
-			const fallback = this.modalOpen() ? this.drawer()?.nativeElement.querySelector("button") : this.navigationTrigger();
+		if (lostBarFocus) {
+			const fallback = this.modalOpen() ? this.drawer().nativeElement.querySelector("button") : this.navigationTrigger();
 			fallback?.focus({ preventScroll: true });
 		}
 	}

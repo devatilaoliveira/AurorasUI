@@ -191,12 +191,12 @@ export class App {
 ```
 
 - Supply `actions` for application-wide controls and `bottomGroup` for destinations or commands such as Settings and Sign out. `account` takes a display `name` and optional `detail`. Choose `kind: "route"` with an absolute Angular URL or `UrlTree`, `kind: "url"` with an `href`, or `kind: "command"`. Handle commands through `(actionActivated)`, which emits the item ID. Give items stable IDs unique across the sidebar and group IDs unique across the supplied groups. Set `unavailable` for a visible control that is temporarily unavailable.
-- Give each item a meaningful `label` and supply a decorative icon through an optional Angular `TemplateRef`. Fit the asset to the button's icon slot with `inline-size` and `block-size` of `100%`. When no icon is supplied, the sidebar uses the first character of the label. Compact navigation keeps the full accessible name, shows it on hover and focus, and offers **Expand sidebar** to reveal all labels.
+- Give each item a meaningful `label` and supply a decorative icon through an optional Angular `TemplateRef`. Fit the asset to the button's icon slot with `inline-size` and `block-size` of `100%`. The drawer always displays the full label and uses its first character as the icon fallback.
 - Set a route's document title with Angular's `title`. Put `AppShellRouteData` in `data.appShell` for `sectionId`, `actionBar`, `showBack`, and `returnTo`. Children can override parent settings. A matching section highlights its navigation item on detail routes. The shell announces one exact path match as the current page, ignoring query parameters and fragments for that announcement. `actionBar` defaults to `standard` and also accepts `sticky` or `hidden`. The navigation trigger remains available in each mode.
 - Set `showBack` to surface the return control. `returnTo` makes it a link to a predictable destination. An Angular URL or `UrlTree` can include the originating list's filters and page. With no explicit destination, the Back button uses browser history when the previous entry is known to belong to the app and uses `fallbackRoute` otherwise. The fallback defaults to `/`.
 - For context-dependent items, set `capability` on the item, pass an active `context` with its unique `requestId`, and provide the matching `capabilities` snapshot. Change the request ID before starting each request, including requests for a context that was previously active. The shell filters protected entries while the active request loads and ignores late snapshots for other requests. The application supplies the data and the backend enforces operation access.
 
-At `64rem` and wider, the sidebar starts compact and can expand or hide. The shell remembers the wide choice while mounted. At narrower widths, **Show navigation** opens a modal drawer. Escape and backdrop dismissal return focus to the opener and preserve the page's scroll position. A successful route change from the open drawer moves focus to the new heading or main landmark. `idPrefix` defaults to `au-shell` and controls the main, drawer, and group IDs.
+The drawer starts hidden at every viewport width. **Show navigation** expands it over the page while keeping the main content in place. While expanded, the drawer is modal and keeps keyboard focus and scrolling inside it. Closing with **Hide navigation**, Escape, or the backdrop returns focus to the opener and preserves the page's scroll position. A successful route change from the open drawer moves focus to the new heading or main landmark. `idPrefix` defaults to `au-shell` and controls the main, drawer, and group IDs.
 
 ### Shell styles
 
@@ -212,9 +212,9 @@ If you provide replacement foundation styles, keep the button tokens and supply 
 
 | Role | Additional CSS custom properties |
 | --- | --- |
-| Shell dimensions | `--layout-topbar-min-height`, `--layout-sidebar-compact-width`, `--layout-sidebar-expanded-width` |
+| Shell dimensions | `--layout-topbar-min-height`, `--layout-sidebar-expanded-width` |
 | Surfaces and borders | `--color-canvas`, `--color-surface`, `--color-foreground`, `--color-muted`, `--color-border`, `--color-divider`, `--color-backdrop`, `--color-control-border`, `--shadow-s` |
-| Stacking order | `--layer-base`, `--layer-sticky`, `--layer-dropdown` |
+| Stacking order | `--layer-sticky`, `--layer-dropdown` |
 | Motion | `--motion-duration-standard` |
 
 Use the optional `--app-shell-brand-font` custom property to set a wordmark font. The bar inherits the application font by default. [CoreDoctrines navigation outline](../../../CoreDoctrines/frontend/navigation-outline.md)

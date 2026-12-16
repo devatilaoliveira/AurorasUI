@@ -19,21 +19,10 @@
 		--button-text-align: start;
 	}
 
-	.sidebar.compact {
-		--button-justify-content: center;
-		--button-text-align: center;
-	}
-
 	.sidebar-toggle,
 	.sidebar-list,
 	.sidebar-footer {
 		padding: var(--space-2) var(--space-3);
-	}
-
-	.compact .sidebar-toggle,
-	.compact .sidebar-list,
-	.compact .sidebar-footer {
-		padding-inline: var(--space-2);
 	}
 
 	.sidebar-toggle {
@@ -67,15 +56,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	.compact .sidebar-group h2 {
-		block-size: 1px;
-		clip-path: inset(50%);
-		inline-size: 1px;
-		overflow: hidden;
-		position: absolute;
-		white-space: nowrap;
-	}
-
 	.sidebar-group ul {
 		display: grid;
 		gap: var(--space-1);
@@ -102,22 +82,6 @@
 
 	.initials {
 		text-transform: uppercase;
-	}
-
-	.sidebar-tooltip {
-		background-color: var(--color-surface);
-		border: var(--border-width-s) solid var(--color-control-border);
-		border-radius: var(--radius-m);
-		box-shadow: var(--shadow-s);
-		box-sizing: border-box;
-		color: var(--color-foreground);
-		font-size: var(--font-size-s);
-		inset: auto;
-		margin: 0;
-		max-inline-size: min(18rem, 100vw);
-		overflow-wrap: anywhere;
-		padding: var(--space-1) var(--space-2);
-		position: fixed;
 	}
 
 	@media (max-height: 28rem) {
